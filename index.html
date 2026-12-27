@@ -5,61 +5,66 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robuxを買う</title>
 <style>
-:root{--bar:#17191b;--bg:#f1f3f4;--card:#fff;--line:#e3e6e8;--txt:#1f2224;--muted:#6b7278;--accent:#00a2ff;--buy:#00b06f}
+:root{
+  --bar:#232527;--ink:#191b1f;--muted:#5b6168;--line:#e3e6e8;
+  --blue:#335fff;--blue-h:#2a4fd8;--green:#00a05a;--bg:#fff;
+}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font-family:"Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased}
+body{font-family:"Segoe UI","Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:0}
 
-/* ---------- login ---------- */
-#login{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#24282c,#0b0c0d 70%)}
+/* ---------- ログイン ---------- */
+#login{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#f1f3f4}
 body.on #login{display:none}
-.login-card{background:#fff;border-radius:16px;padding:28px 26px;width:min(360px,90vw);box-shadow:0 24px 60px rgba(0,0,0,.5)}
-.login-card h1{margin:0 0 6px;font-size:20px}
-.login-card p{margin:0 0 18px;font-size:12px;color:var(--muted);line-height:1.6}
-.login-card input{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:8px;font-size:14px;outline:none}
-.login-card input:focus{border-color:var(--accent)}
-.login-card button{width:100%;margin-top:10px;padding:12px;border-radius:8px;background:var(--buy);color:#fff;font-size:14px;font-weight:700}
-.login-card button:disabled{opacity:.6}
-#loginErr{margin:10px 0 0;font-size:12px;color:#d63b3b;min-height:16px}
-.login-logo{display:flex;align-items:center;gap:8px;margin-bottom:16px}
-.login-logo .mark{width:14px;height:14px;background:#17191b;transform:rotate(45deg);border-radius:2px}
-.login-logo span{font-weight:900;letter-spacing:1px;font-size:18px}
+.login-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px 26px;width:min(360px,90vw);box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.login-logo{display:flex;align-items:center;gap:8px;margin-bottom:18px}
+.login-logo .mark{width:14px;height:14px;background:var(--ink);transform:rotate(45deg);border-radius:2px}
+.login-logo span{font-weight:900;letter-spacing:1.4px;font-size:17px}
+.login-card h1{margin:0 0 6px;font-size:19px}
+.login-card p{margin:0 0 16px;font-size:12px;color:var(--muted);line-height:1.6}
+.login-card input{width:100%;padding:11px 13px;border:1px solid #b9bfc6;border-radius:6px;font-size:14px;outline:none}
+.login-card input:focus{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.login-card button{width:100%;margin-top:12px;padding:12px;border-radius:8px;background:var(--blue);color:#fff;font-size:14px;font-weight:700}
+.login-card button:hover{background:var(--blue-h)}
+.login-card button:disabled{opacity:.6;cursor:default}
+#loginErr{margin:10px 0 0;font-size:12px;color:#c4302b;min-height:16px}
+#loginErr.info{color:var(--muted)}
 
-/* ---------- topbar ---------- */
-.topbar{display:none;position:sticky;top:0;z-index:100;height:56px;background:var(--bar);align-items:center;gap:16px;padding:0 16px}
+/* ---------- ヘッダー ---------- */
+.topbar{display:none;position:sticky;top:0;z-index:100;height:48px;background:var(--bar);align-items:center;gap:14px;padding:0 14px}
 body.on .topbar{display:flex}
-.logo{display:flex;align-items:center;gap:7px;color:#fff;font-weight:900;letter-spacing:1px;font-size:19px;flex:0 0 auto}
-.logo .mark{width:12px;height:12px;background:#fff;transform:rotate(45deg);border-radius:2px}
-.navlinks{display:flex;gap:14px;flex:0 0 auto}
-.navlinks a{color:#c6ccd1;font-size:13px;font-weight:600}
+.logo{display:flex;align-items:center;gap:7px;color:#fff;font-weight:900;letter-spacing:1.4px;font-size:17px;flex:0 0 auto}
+.logo .mark{width:11px;height:11px;background:#fff;transform:rotate(45deg);border-radius:2px}
+.navlinks{display:flex;gap:15px;flex:0 0 auto}
+.navlinks a{color:#dfe2e5;font-size:13px;font-weight:600}
 .navlinks a:hover{color:#fff}
-@media(max-width:820px){.navlinks{display:none}}
+@media(max-width:860px){.navlinks{display:none}}
 
-.searchwrap{position:relative;flex:1;max-width:420px;margin-left:8px}
+.searchwrap{position:relative;flex:1;max-width:400px;margin-left:6px}
 .searchwrap form{display:flex}
-.searchwrap input{flex:1;background:#2a2d30;border:1px solid transparent;border-radius:999px;padding:9px 15px;color:#fff;font-size:13px;outline:none}
-.searchwrap input::placeholder{color:#8b9298}
-.searchwrap input:focus{border-color:#4b5157;background:#222528}
-#sres{position:absolute;top:44px;left:0;width:340px;max-height:340px;overflow:auto;background:#fff;border-radius:10px;box-shadow:0 16px 40px rgba(0,0,0,.25);padding:6px;display:none}
+.searchwrap input{flex:1;background:#3a3d40;border:1px solid transparent;border-radius:6px;padding:8px 12px;color:#fff;font-size:13px;outline:none}
+.searchwrap input::placeholder{color:#a3a9ae}
+.searchwrap input:focus{border-color:#6b7178;background:#2f3235}
+#sres{position:absolute;top:40px;left:0;width:320px;max-height:320px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.2);padding:6px;display:none}
 #sres.open{display:block}
-.sres-item{display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:7px;width:100%;background:none;text-align:left}
+.sres-item{display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:6px;width:100%;background:none;text-align:left}
 .sres-item:hover{background:#f1f3f4}
 .sres-item img{width:32px;height:32px;border-radius:50%;background:#dfe3e6;object-fit:cover}
 .sres-item .nm{font-size:13px;font-weight:600;line-height:1.2}
 .sres-item .hd{font-size:11px;color:var(--muted)}
 .sres-empty{padding:12px;font-size:12px;color:var(--muted)}
 
-.right{margin-left:auto;display:flex;align-items:center;gap:10px;flex:0 0 auto}
-.robux-pill{display:flex;align-items:center;gap:6px;background:#2a2d30;border-radius:999px;padding:6px 12px;color:#fff;font-weight:800;font-size:13px}
-.robux-ico{width:13px;height:13px;background:#00c07a;border-radius:2px;transform:rotate(45deg)}
-.avatar-btn{width:34px;height:34px;border-radius:50%;overflow:hidden;background:#2a2d30;padding:0;display:block}
+.right{margin-left:auto;display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.robux-pill{display:flex;align-items:center;gap:6px;background:#3a3d40;border-radius:6px;padding:6px 10px;color:#fff;font-weight:700;font-size:13px}
+.robux-ico{width:12px;height:12px;background:#00c07a;border-radius:2px;transform:rotate(45deg);flex:0 0 auto}
+.avatar-btn{width:32px;height:32px;border-radius:50%;overflow:hidden;background:#3a3d40;padding:0;display:block}
 .avatar-btn img{width:100%;height:100%;object-fit:cover;display:block}
-.gear{width:34px;height:34px;border-radius:50%;background:#2a2d30;color:#fff;font-size:15px;display:grid;place-items:center;position:relative}
-.gear:hover{background:#34383c}
+.gear{width:32px;height:32px;border-radius:6px;background:#3a3d40;color:#fff;font-size:15px;display:grid;place-items:center}
+.gear:hover{background:#4a4e52}
 
-#menu{position:absolute;right:16px;top:52px;width:250px;background:#fff;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.25);padding:10px;display:none}
+#menu{position:absolute;right:14px;top:44px;width:250px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.2);padding:10px;display:none}
 #menu.open{display:block}
 #menu .who{display:flex;align-items:center;gap:9px;padding:6px 8px 10px;border-bottom:1px solid var(--line);margin-bottom:8px}
 #menu .who img{width:32px;height:32px;border-radius:50%;background:#dfe3e6;object-fit:cover}
@@ -67,33 +72,53 @@ body.on .topbar{display:flex}
 #menu .who small{font-size:11px;color:var(--muted)}
 .menu-label{font-size:11px;color:var(--muted);padding:2px 8px 6px}
 #balForm{display:flex;gap:6px;padding:0 8px 8px}
-#balForm input{flex:1;padding:7px 9px;border:1px solid var(--line);border-radius:7px;font-size:13px;outline:none}
-#balForm button{padding:7px 11px;border-radius:7px;background:var(--accent);color:#fff;font-size:12px;font-weight:700}
-.menu-item{display:block;width:100%;text-align:left;background:none;padding:9px 8px;border-radius:7px;font-size:13px}
+#balForm input{flex:1;padding:7px 9px;border:1px solid #b9bfc6;border-radius:6px;font-size:13px;outline:none}
+#balForm button{padding:7px 11px;border-radius:6px;background:var(--blue);color:#fff;font-size:12px;font-weight:700}
+.menu-item{display:block;width:100%;text-align:left;background:none;padding:9px 8px;border-radius:6px;font-size:13px}
 .menu-item:hover{background:#f1f3f4}
-.menu-item.danger{color:#d63b3b}
+.menu-item.danger{color:#c4302b}
 
-/* ---------- page ---------- */
-main{max-width:1080px;margin:0 auto;padding:26px 16px 60px}
-.hero{display:flex;align-items:center;gap:14px;margin-bottom:6px}
-.hero img{width:52px;height:52px;border-radius:50%;background:#dfe3e6;object-fit:cover}
-.hero h1{margin:0;font-size:22px}
-.hero p{margin:3px 0 0;font-size:12px;color:var(--muted)}
-.banner{margin:18px 0 26px;background:linear-gradient(100deg,#00a2ff,#0066ff);border-radius:12px;color:#fff;padding:16px 18px;font-weight:800;font-size:15px}
-.banner small{display:block;font-weight:500;font-size:12px;opacity:.85;margin-top:4px}
-h2{font-size:16px;margin:0 0 12px}
-section{margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(206px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;transition:.15s}
-.card:hover{box-shadow:0 10px 26px rgba(0,0,0,.09);transform:translateY(-2px)}
-.amt{font-size:17px;font-weight:800;display:flex;align-items:center;gap:7px}
+/* ---------- 本文 ---------- */
+main{max-width:900px;margin:0 auto;padding:26px 16px 60px}
+h1{margin:0 0 6px;font-size:24px;line-height:1.3}
+.sub{margin:0 0 4px;font-size:13px;color:var(--muted)}
+.promo{margin:12px 0 26px;font-size:12px;color:var(--green);font-weight:700}
+section{margin-bottom:34px}
+h2{margin:0 0 4px;font-size:17px}
+.shint{margin:0 0 14px;font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:6px;transition:.15s}
+.card:hover{box-shadow:0 6px 18px rgba(0,0,0,.1);border-color:#cfd4d9}
+.amt{font-size:18px;font-weight:700;display:flex;align-items:center;gap:6px}
 .amt .robux-ico{width:12px;height:12px}
-.chip{align-self:flex-start;background:#e6f8f0;color:#00794d;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px}
-.price{margin-top:auto;font-size:15px;font-weight:800}
-.price s{font-size:11px;color:var(--muted);font-weight:500;margin-left:6px}
-.buy{width:100%;padding:9px;border-radius:8px;background:var(--buy);color:#fff;font-size:13px;font-weight:700}
-.buy:hover{background:#00925c}
-footer{text-align:center;font-size:11px;color:var(--muted);padding:0 16px 40px}
+.psub{font-size:11px;color:var(--muted)}
+.chip{align-self:flex-start;background:#e6f8f0;color:#00794d;font-size:11px;font-weight:700;border-radius:4px;padding:2px 6px}
+.price{margin-top:auto;padding-top:8px;font-size:16px;font-weight:700;display:flex;align-items:baseline;gap:6px}
+.price s{font-size:12px;color:var(--muted);font-weight:400}
+.buy{margin-top:8px;width:100%;padding:9px;border-radius:6px;background:var(--blue);color:#fff;font-size:13px;font-weight:700}
+.buy:hover{background:var(--blue-h)}
+.empty{border:1px dashed var(--line);border-radius:8px;padding:16px;font-size:13px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.btn-ghost{padding:9px 14px;border-radius:6px;background:#f1f3f4;color:var(--ink);font-size:13px;font-weight:600}
+.btn-ghost:hover{background:#e3e6e8}
+footer{max-width:900px;margin:0 auto;text-align:left;font-size:11px;color:var(--muted);padding:0 16px 40px}
+
+/* ---------- 購入モーダル ---------- */
+#modal{position:fixed;inset:0;z-index:300;display:none;place-items:center;padding:16px;background:rgba(0,0,0,.5)}
+#modal.open{display:grid}
+.modal-card{background:#fff;border-radius:10px;padding:20px;width:min(370px,92vw);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.modal-card h3{margin:0 0 14px;font-size:16px}
+.m-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
+.m-row span{color:var(--muted)}
+.m-row b{text-align:right}
+.m-note{margin:14px 0 16px;font-size:11px;color:var(--muted);line-height:1.6}
+.m-actions{display:flex;gap:8px}
+.m-actions button{flex:1;padding:11px;border-radius:6px;font-size:13px;font-weight:700}
+.m-ghost{background:#f1f3f4;color:var(--ink)}
+.m-ghost:hover{background:#e3e6e8}
+.m-go{background:var(--blue);color:#fff}
+.m-go:hover{background:var(--blue-h)}
+#toast{position:fixed;left:50%;bottom:24px;z-index:400;transform:translate(-50%,16px);background:#191b1f;color:#fff;font-size:13px;padding:10px 16px;border-radius:6px;opacity:0;transition:.25s;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -105,7 +130,7 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:0 16px 40px}
     <h1>アカウントでログイン</h1>
     <p>ユーザーID または ユーザー名を入力してください。</p>
     <form id="loginForm">
-      <input id="loginInput" placeholder="例: 1 / Roblox" autocomplete="off">
+      <input id="loginInput" placeholder="ユーザーID / ユーザー名" autocomplete="off">
       <button id="loginBtn" type="submit">ログイン</button>
     </form>
     <p id="loginErr"></p>
@@ -139,48 +164,75 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:0 16px 40px}
 </div>
 
 <main>
-  <div class="hero"><img id="heroAvatar" alt=""><div><h1 id="heroName">-</h1><p>Robuxを購入してアバターをアップグレードしよう</p></div></div>
-  <div class="banner">さらに最大25%お得にRobuxを入手<small>まとめて買うほどボーナスが付きます</small></div>
+  <h1>コンピュータ・Web・ギフトカードでもっとRobuxを</h1>
+  <p class="sub">Robuxでアバターのアップグレードやバーチャル空間内での特典を購入できます。</p>
+  <p class="promo">まとめて買うほど最大25%多くRobuxがもらえます</p>
 
   <section>
-    <h2>Roblox Plus</h2>
-    <div class="grid">
-      <div class="card"><div class="amt">Plus 500</div><div class="price">¥1,400<s>¥1,600</s></div><button class="buy" data-ap="">購入</button></div>
-      <div class="card"><div class="amt">Plus 1000</div><div class="price">¥2,000<s>¥2,400</s></div><button class="buy" data-ap="">購入</button></div>
-      <div class="card"><div class="amt">Plus 2000</div><div class="price">¥3,520<s>¥4,000</s></div><button class="buy" data-ap="">購入</button></div>
-      <div class="card"><div class="amt">Plus 基本</div><div class="price">¥800</div><button class="buy" data-ap="">購入</button></div>
-      <div class="card"><div class="amt">Plus 3ヶ月</div><div class="price">¥1,900<s>¥2,400</s></div><button class="buy" data-ap="">購入</button></div>
-      <div class="card"><div class="amt">Plus 12ヶ月</div><div class="price">¥6,900<s>¥9,600</s></div><button class="buy" data-ap="">購入</button></div>
+    <h2>送金</h2>
+    <p class="shint">保留中の送金はありません。</p>
+    <div class="empty">
+      <span>フレンドにRobuxを送れます。</span>
+      <button class="btn-ghost" id="sendBtn" type="button">Robuxを送る</button>
     </div>
   </section>
 
   <section>
-    <h2>あなたにおすすめ</h2>
+    <h2>Roblox Plus</h2>
+    <p class="shint">毎月のRobuxに加えて、特典と割引が付きます。</p>
     <div class="grid">
-      <div class="card"><div class="amt"><i class="robux-ico"></i>24000</div><div class="chip">+1500 ボーナス</div><div class="price">¥31,800</div><button class="buy" data-ap="3247">購入</button></div>
-      <div class="card"><div class="amt"><i class="robux-ico"></i>11000</div><div class="chip">+1000 ボーナス</div><div class="price">¥15,800</div><button class="buy" data-ap="3246">購入</button></div>
-      <div class="card"><div class="amt"><i class="robux-ico"></i>5250</div><div class="chip">+750 ボーナス</div><div class="price">¥8,000</div><button class="buy" data-ap="3245">購入</button></div>
-      <div class="card"><div class="amt"><i class="robux-ico"></i>3625</div><div class="chip">+475 ボーナス</div><div class="price">¥6,000</div><button class="buy" data-ap="4747">購入</button></div>
-      <div class="card"><div class="amt"><i class="robux-ico"></i>2000</div><div class="chip">+300 ボーナス</div><div class="price">¥3,200</div><button class="buy" data-ap="3244">購入</button></div>
+      <div class="card"><div class="amt">Plus 基本</div><div class="psub">毎月の特典すべて</div><div class="price">¥800</div><button class="buy" data-kind="plus" data-label="Plus 基本" data-price="¥800">購入</button></div>
+      <div class="card"><div class="amt">Plus 500</div><div class="psub">毎月 500 Robux 付き</div><div class="price">¥1,400<s>¥1,600</s></div><button class="buy" data-kind="plus" data-label="Plus 500" data-price="¥1,400">購入</button></div>
+      <div class="card"><div class="amt">Plus 1000</div><div class="psub">毎月 1,000 Robux 付き</div><div class="price">¥2,000<s>¥2,400</s></div><button class="buy" data-kind="plus" data-label="Plus 1000" data-price="¥2,000">購入</button></div>
+      <div class="card"><div class="amt">Plus 2000</div><div class="psub">毎月 2,000 Robux 付き</div><div class="price">¥3,520<s>¥4,000</s></div><button class="buy" data-kind="plus" data-label="Plus 2000" data-price="¥3,520">購入</button></div>
+      <div class="card"><div class="amt">Plus 3ヶ月</div><div class="psub">3ヶ月分まとめて</div><div class="price">¥1,900<s>¥2,400</s></div><button class="buy" data-kind="plus" data-label="Plus 3ヶ月" data-price="¥1,900">購入</button></div>
+      <div class="card"><div class="amt">Plus 12ヶ月</div><div class="psub">12ヶ月分まとめて</div><div class="price">¥6,900<s>¥9,600</s></div><button class="buy" data-kind="plus" data-label="Plus 12ヶ月" data-price="¥6,900">購入</button></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>あなたへのおすすめボーナス</h2>
+    <p class="shint">あなた向けに選ばれたパッケージです。</p>
+    <div class="grid">
+      <div class="card"><div class="amt"><i class="robux-ico"></i>24,000</div><div class="chip">+1,500 ボーナス</div><div class="price">¥31,800</div><button class="buy" data-ap="3247" data-robux="24000" data-bonus="1500" data-label="24,000 Robux（+1,500 ボーナス）" data-price="¥31,800">購入</button></div>
+      <div class="card"><div class="amt"><i class="robux-ico"></i>11,000</div><div class="chip">+1,000 ボーナス</div><div class="price">¥15,800</div><button class="buy" data-ap="3246" data-robux="11000" data-bonus="1000" data-label="11,000 Robux（+1,000 ボーナス）" data-price="¥15,800">購入</button></div>
+      <div class="card"><div class="amt"><i class="robux-ico"></i>5,250</div><div class="chip">+750 ボーナス</div><div class="price">¥8,000</div><button class="buy" data-ap="3245" data-robux="5250" data-bonus="750" data-label="5,250 Robux（+750 ボーナス）" data-price="¥8,000">購入</button></div>
+      <div class="card"><div class="amt"><i class="robux-ico"></i>3,625</div><div class="chip">+475 ボーナス</div><div class="price">¥6,000</div><button class="buy" data-ap="4747" data-robux="3625" data-bonus="475" data-label="3,625 Robux（+475 ボーナス）" data-price="¥6,000">購入</button></div>
+      <div class="card"><div class="amt"><i class="robux-ico"></i>2,000</div><div class="chip">+300 ボーナス</div><div class="price">¥3,200</div><button class="buy" data-ap="3244" data-robux="2000" data-bonus="300" data-label="2,000 Robux（+300 ボーナス）" data-price="¥3,200">購入</button></div>
     </div>
   </section>
 
   <section>
     <h2>Robuxパッケージ</h2>
+    <p class="shint">ボーナス付きのパッケージです。</p>
     <div class="grid">
-      <div class="card"><div class="amt"><i class="robux-ico"></i>1500</div><div class="chip">+300 ボーナス</div><div class="price">¥2,500</div><button class="buy" data-ap="4745">購入</button></div>
-      <div class="card"><div class="amt"><i class="robux-ico"></i>1000</div><div class="chip">+200 ボーナス</div><div class="price">¥1,600</div><button class="buy" data-ap="3243">購入</button></div>
-      <div class="card"><div class="amt"><i class="robux-ico"></i>500</div><div class="chip">+100 ボーナス</div><div class="price">¥800</div><button class="buy" data-ap="3242">購入</button></div>
+      <div class="card"><div class="amt"><i class="robux-ico"></i>1,500</div><div class="chip">+300 ボーナス</div><div class="price">¥2,500</div><button class="buy" data-ap="4745" data-robux="1500" data-bonus="300" data-label="1,500 Robux（+300 ボーナス）" data-price="¥2,500">購入</button></div>
+      <div class="card"><div class="amt"><i class="robux-ico"></i>1,000</div><div class="chip">+200 ボーナス</div><div class="price">¥1,600</div><button class="buy" data-ap="3243" data-robux="1000" data-bonus="200" data-label="1,000 Robux（+200 ボーナス）" data-price="¥1,600">購入</button></div>
+      <div class="card"><div class="amt"><i class="robux-ico"></i>500</div><div class="chip">+100 ボーナス</div><div class="price">¥800</div><button class="buy" data-ap="3242" data-robux="500" data-bonus="100" data-label="500 Robux（+100 ボーナス）" data-price="¥800">購入</button></div>
     </div>
   </section>
 </main>
 
 <footer>Roblox非公式ビューア</footer>
 
+<!-- 購入確認 -->
+<div id="modal">
+  <div class="modal-card">
+    <h3>購入の確認</h3>
+    <div class="m-row"><span>商品</span><b id="mLabel">-</b></div>
+    <div class="m-row"><span>価格</span><b id="mPrice">-</b></div>
+    <p class="m-note">購入ページを新しいタブで開きます。Robuxはこのビューア内の所持数に加算されます。</p>
+    <div class="m-actions">
+      <button class="m-ghost" id="mCancel" type="button">キャンセル</button>
+      <button class="m-go" id="mBuy" type="button">購入する</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
 <script>
-const PAY = ap => 'https://www.roblox.com/ja/upgrades/paymentmethods?'
-  + (ap ? 'ap=' + encodeURIComponent(ap) + '&' : '')
-  + 'page=RobuxRedesign&paymentSessionId=a3dd5e70-482e-4ea5-a2f9-8786f4ab5933';
+const TARGET_ROBUX = 'https://www.roblox.com/ja/upgrades/robux?ctx=navpopover';
+const TARGET_SEND  = 'https://www.roblox.com/ja/transactions';
 
 const $ = s => document.querySelector(s);
 const setTxt = (s, v) => { const el = $(s); if (el) el.textContent = v; };
@@ -188,6 +240,7 @@ const setSrc = (s, v) => { const el = $(s); if (el) el.src = v || ''; };
 
 const LS_USER = 'rbx_demo_user';
 let current = null;
+let pending = null;
 
 const norm = u => ({ id: u.id, name: u.name, displayName: u.displayName || u.name });
 
@@ -198,7 +251,6 @@ const placeholder = name => 'data:image/svg+xml;utf8,' + encodeURIComponent(
   + 'text-anchor="middle" dominant-baseline="central">'
   + String(name || '?').charAt(0).toUpperCase() + '</text></svg>');
 
-/* タイムアウト付きfetch。ステータスは文字列のメッセージで返す */
 const api = async (url, opts = {}) => {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 8000);
@@ -215,7 +267,6 @@ const api = async (url, opts = {}) => {
 };
 
 async function resolveId(v) {
-  /* 数字ならID直引き。404以外は名前解決に回す */
   if (/^\d+$/.test(v)) {
     try {
       return norm(await api('https://users.roblox.com/v1/users/' + v));
@@ -223,7 +274,6 @@ async function resolveId(v) {
       if (e.message === '404') throw new Error('notfound');
     }
   }
-  /* ユーザー名の完全一致解決 */
   try {
     const j = await api('https://users.roblox.com/v1/usernames/users', {
       method: 'POST',
@@ -234,7 +284,6 @@ async function resolveId(v) {
     throw new Error('notfound');
   } catch (e) {
     if (e.message === 'notfound') throw e;
-    /* だめなら検索APIで完全一致を探す */
     const j = await api('https://users.roblox.com/v1/users/search?keyword='
       + encodeURIComponent(v) + '&limit=10');
     const hit = (j.data || []).find(u => (u.name || '').toLowerCase() === v.toLowerCase());
@@ -259,14 +308,13 @@ const setBal = (id, v) => localStorage.setItem(balKey(id), String(v));
 async function paint() {
   if (!current) return;
   setTxt('#navBal', getBal(current.id).toLocaleString('ja-JP'));
-  setTxt('#heroName', current.displayName);
   setTxt('#menuName', current.displayName);
   setTxt('#menuId', 'ID: ' + (current.offline ? current.name : current.id));
   const bi = $('#balInput');
   if (bi) bi.value = getBal(current.id);
   const a = await avatarUrl(current.id);
   const src = a || placeholder(current.displayName);
-  ['#navAvatar', '#heroAvatar', '#menuAvatar'].forEach(sel => setSrc(sel, src));
+  ['#navAvatar', '#menuAvatar'].forEach(sel => setSrc(sel, src));
 }
 
 async function render() {
@@ -278,13 +326,24 @@ async function render() {
   await paint();
 }
 
+let toastTimer = null;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
 /* ログイン */
 $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault();
   const v = $('#loginInput').value.trim();
   if (!v) return;
   const btn = $('#loginBtn');
-  $('#loginErr').textContent = '';
+  const err = $('#loginErr');
+  err.textContent = '';
+  err.classList.remove('info');
   btn.disabled = true;
   btn.textContent = '読み込み中...';
 
@@ -292,25 +351,25 @@ $('#loginForm').addEventListener('submit', async e => {
   let reason = '';
   try {
     user = await resolveId(v);
-  } catch (err) {
-    reason = err.message;
+  } catch (e2) {
+    reason = e2.message;
   }
 
   if (!user) {
     if (reason === 'notfound') {
-      $('#loginErr').textContent = 'アカウントが見つかりませんでした';
+      err.textContent = 'アカウントが見つかりませんでした';
     } else {
-      /* APIに届かないだけならローカルアカウントとして続行 */
       const key = 'u:' + v.toLowerCase();
       user = { id: key, name: v, displayName: v, offline: true };
-      $('#loginErr').textContent = 'APIに接続できませんでした（ローカルでログイン）';
+      err.textContent = 'APIに接続できませんでした（ローカルでログイン）';
+      err.classList.add('info');
     }
   }
 
   if (user) {
     current = user;
     localStorage.setItem(LS_USER, JSON.stringify(current));
-    try { await render(); } catch (err) { console.error(err); }
+    try { await render(); } catch (e2) { console.error(e2); }
   }
 
   btn.disabled = false;
@@ -343,13 +402,14 @@ $('#searchForm').addEventListener('submit', async e => {
         current = norm(u);
         localStorage.setItem(LS_USER, JSON.stringify(current));
         $('#loginErr').textContent = '';
+        $('#loginErr').classList.remove('info');
         box.classList.remove('open');
         $('#searchInput').value = '';
-        try { await render(); } catch (err) { console.error(err); }
+        try { await render(); } catch (e2) { console.error(e2); }
       });
       box.appendChild(b);
     }));
-  } catch (err) {
+  } catch (e2) {
     box.innerHTML = '<div class="sres-empty">検索に失敗しました</div>';
   }
 });
@@ -383,15 +443,64 @@ $('#logoutBtn').addEventListener('click', () => {
   $('#menu').classList.remove('open');
   $('#loginInput').value = '';
   $('#loginErr').textContent = '';
+  $('#loginErr').classList.remove('info');
   render();
 });
 
+/* 送金 */
+$('#sendBtn').addEventListener('click', () => {
+  if (!current) {
+    const err = $('#loginErr');
+    err.textContent = 'ログインしてください';
+    err.classList.remove('info');
+    return;
+  }
+  window.open(TARGET_SEND, '_blank', 'noopener');
+  toast('送金ページを開きました');
+});
+
 /* 購入 */
+function closeModal() {
+  $('#modal').classList.remove('open');
+  pending = null;
+}
+
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-ap]');
+  const b = e.target.closest('.buy');
   if (!b) return;
-  if (!current) { $('#loginErr').textContent = 'ログインしてください'; return; }
-  window.location.href = PAY(b.dataset.ap);
+  if (!current) {
+    const err = $('#loginErr');
+    err.textContent = 'ログインしてください';
+    err.classList.remove('info');
+    return;
+  }
+  const ap = b.dataset.ap;
+  pending = {
+    label: b.dataset.label || '商品',
+    price: b.dataset.price || '-',
+    robux: Number(b.dataset.robux || 0) + Number(b.dataset.bonus || 0),
+    url: ap ? TARGET_ROBUX + '&ap=' + encodeURIComponent(ap) : TARGET_ROBUX
+  };
+  setTxt('#mLabel', pending.label);
+  setTxt('#mPrice', pending.price);
+  $('#modal').classList.add('open');
+});
+
+$('#mCancel').addEventListener('click', closeModal);
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+
+$('#mBuy').addEventListener('click', () => {
+  if (!pending || !current) { closeModal(); return; }
+  const p = pending;
+  if (p.robux > 0) {
+    setBal(current.id, getBal(current.id) + p.robux);
+    paint();
+    toast(p.robux.toLocaleString('ja-JP') + ' Robux を追加しました');
+  } else {
+    toast('購入ページを開きました');
+  }
+  window.open(p.url, '_blank', 'noopener');
+  closeModal();
 });
 
 /* 起動 */
