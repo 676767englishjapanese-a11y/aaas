@@ -183,31 +183,68 @@ const PAY = ap => 'https://www.roblox.com/ja/upgrades/paymentmethods?'
   + 'page=RobuxRedesign&paymentSessionId=a3dd5e70-482e-4ea5-a2f9-8786f4ab5933';
 
 const $ = s => document.querySelector(s);
+const setTxt = (s, v) => { const el = $(s); if (el) el.textContent = v; };
+const setSrc = (s, v) => { const el = $(s); if (el) el.src = v || ''; };
+
 const LS_USER = 'rbx_demo_user';
 let current = null;
 
-const api = async (url, opts) => {
-  const r = await fetch(url, opts);
-  if (!r.ok) throw new Error(r.status);
-  return r.json();
+const norm = u => ({ id: u.id, name: u.name, displayName: u.displayName || u.name });
+
+const placeholder = name => 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150">'
+  + '<rect width="150" height="150" fill="#dfe3e6"/>'
+  + '<text x="50%" y="50%" font-family="sans-serif" font-size="64" fill="#8b9298" '
+  + 'text-anchor="middle" dominant-baseline="central">'
+  + String(name || '?').charAt(0).toUpperCase() + '</text></svg>');
+
+/* タイムアウト付きfetch。ステータスは文字列のメッセージで返す */
+const api = async (url, opts = {}) => {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 8000);
+  try {
+    const r = await fetch(url, Object.assign({ credentials: 'omit' }, opts, { signal: ctl.signal }));
+    if (!r.ok) throw new Error(String(r.status));
+    return await r.json();
+  } catch (e) {
+    if (e.name === 'AbortError') throw new Error('timeout');
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
 };
 
 async function resolveId(v) {
+  /* 数字ならID直引き。404以外は名前解決に回す */
   if (/^\d+$/.test(v)) {
-    const u = await api('https://users.roblox.com/v1/users/' + v);
-    return { id: u.id, name: u.name, displayName: u.displayName || u.name };
+    try {
+      return norm(await api('https://users.roblox.com/v1/users/' + v));
+    } catch (e) {
+      if (e.message === '404') throw new Error('notfound');
+    }
   }
-  const j = await api('https://users.roblox.com/v1/usernames/users', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ usernames: [v], excludeBannedUsers: false })
-  });
-  if (!j.data || !j.data.length) throw new Error('notfound');
-  const u = j.data[0];
-  return { id: u.id, name: u.name, displayName: u.displayName || u.name };
+  /* ユーザー名の完全一致解決 */
+  try {
+    const j = await api('https://users.roblox.com/v1/usernames/users', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ usernames: [v], excludeBannedUsers: false })
+    });
+    if (j.data && j.data.length) return norm(j.data[0]);
+    throw new Error('notfound');
+  } catch (e) {
+    if (e.message === 'notfound') throw e;
+    /* だめなら検索APIで完全一致を探す */
+    const j = await api('https://users.roblox.com/v1/users/search?keyword='
+      + encodeURIComponent(v) + '&limit=10');
+    const hit = (j.data || []).find(u => (u.name || '').toLowerCase() === v.toLowerCase());
+    if (hit) return norm(hit);
+    throw new Error('notfound');
+  }
 }
 
 async function avatarUrl(id) {
+  if (!/^\d+$/.test(String(id))) return '';
   try {
     const j = await api('https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds='
       + id + '&size=150x150&format=Png&isCircular=true');
@@ -221,17 +258,15 @@ const setBal = (id, v) => localStorage.setItem(balKey(id), String(v));
 
 async function paint() {
   if (!current) return;
-  $('#navBal').textContent = getBal(current.id).toLocaleString('ja-JP');
-  $('#navName').textContent = current.displayName;
-  $('#heroName').textContent = current.displayName;
-  $('#menuName').textContent = current.displayName;
-  $('#menuId').textContent = 'ID: ' + current.id;
-  $('#balInput').value = getBal(current.id);
+  setTxt('#navBal', getBal(current.id).toLocaleString('ja-JP'));
+  setTxt('#heroName', current.displayName);
+  setTxt('#menuName', current.displayName);
+  setTxt('#menuId', 'ID: ' + (current.offline ? current.name : current.id));
+  const bi = $('#balInput');
+  if (bi) bi.value = getBal(current.id);
   const a = await avatarUrl(current.id);
-  ['#navAvatar', '#heroAvatar', '#menuAvatar'].forEach(sel => {
-    const el = $(sel);
-    if (el) el.src = a || '';
-  });
+  const src = a || placeholder(current.displayName);
+  ['#navAvatar', '#heroAvatar', '#menuAvatar'].forEach(sel => setSrc(sel, src));
 }
 
 async function render() {
@@ -248,19 +283,38 @@ $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault();
   const v = $('#loginInput').value.trim();
   if (!v) return;
+  const btn = $('#loginBtn');
   $('#loginErr').textContent = '';
-  $('#loginBtn').disabled = true;
-  $('#loginBtn').textContent = '読み込み中...';
+  btn.disabled = true;
+  btn.textContent = '読み込み中...';
+
+  let user = null;
+  let reason = '';
   try {
-    current = await resolveId(v);
-    localStorage.setItem(LS_USER, JSON.stringify(current));
-    await render();
+    user = await resolveId(v);
   } catch (err) {
-    $('#loginErr').textContent = 'アカウントが見つかりませんでした';
-  } finally {
-    $('#loginBtn').disabled = false;
-    $('#loginBtn').textContent = 'ログイン';
+    reason = err.message;
   }
+
+  if (!user) {
+    if (reason === 'notfound') {
+      $('#loginErr').textContent = 'アカウントが見つかりませんでした';
+    } else {
+      /* APIに届かないだけならローカルアカウントとして続行 */
+      const key = 'u:' + v.toLowerCase();
+      user = { id: key, name: v, displayName: v, offline: true };
+      $('#loginErr').textContent = 'APIに接続できませんでした（ローカルでログイン）';
+    }
+  }
+
+  if (user) {
+    current = user;
+    localStorage.setItem(LS_USER, JSON.stringify(current));
+    try { await render(); } catch (err) { console.error(err); }
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'ログイン';
 });
 
 /* 検索 */
@@ -284,14 +338,14 @@ $('#searchForm').addEventListener('submit', async e => {
       b.innerHTML = '<img alt=""><div><div class="nm"></div><div class="hd"></div></div>';
       b.querySelector('.nm').textContent = u.displayName || u.name;
       b.querySelector('.hd').textContent = '@' + u.name;
-      const img = b.querySelector('img');
-      if (a) img.src = a;
+      b.querySelector('img').src = a || placeholder(u.name);
       b.addEventListener('click', async () => {
-        current = { id: u.id, name: u.name, displayName: u.displayName || u.name };
+        current = norm(u);
         localStorage.setItem(LS_USER, JSON.stringify(current));
+        $('#loginErr').textContent = '';
         box.classList.remove('open');
         $('#searchInput').value = '';
-        await paint();
+        try { await render(); } catch (err) { console.error(err); }
       });
       box.appendChild(b);
     }));
@@ -328,6 +382,7 @@ $('#logoutBtn').addEventListener('click', () => {
   current = null;
   $('#menu').classList.remove('open');
   $('#loginInput').value = '';
+  $('#loginErr').textContent = '';
   render();
 });
 
