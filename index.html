@@ -128,12 +128,12 @@ var HTML = `
   <div class="gate-card">
     <div class="gate-logo"><span class="mark"></span>Roblox</div>
     <h2>ログイン</h2>
-    <p class="sub">アカウントIDを入力してください。存在するアカウントならRobuxページに入れます。</p>
-    <label for="idInput">アカウントID</label>
-    <input id="idInput" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 1">
+    <p class="sub">アカウント名（ユーザー名）を入力してください。存在するアカウントならRobuxページに入れます。</p>
+    <label for="nameInput">アカウント名</label>
+    <input id="nameInput" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="例: Roblox">
     <button id="loginBtn" class="btn primary" disabled>ログイン</button>
     <p class="gate-err" id="gateErr"></p>
-    <p class="gate-foot">RobloxアカウントのIDは、プロフィールURLの /users/ の後ろの数字です。</p>
+    <p class="gate-foot">英数字とアンダースコア（_）が使えます。3文字以上で入力してください。</p>
   </div>
 </div>
 
@@ -284,7 +284,7 @@ var HTML = `
       <div class="send-grid">
         <div>
           <label for="playerSearch">送信先のプレイヤー</label>
-          <input id="playerSearch" type="text" autocomplete="off" placeholder="ユーザー名またはIDで検索">
+          <input id="playerSearch" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ユーザー名またはIDで検索">
           <div class="results" id="results"></div>
         </div>
         <div>
@@ -334,9 +334,10 @@ function boot(){
 function init(){
 
 var API = {
-  user:   function(id){ return "https://users.roblox.com/v1/users/" + encodeURIComponent(id); },
-  search: function(q){ return "https://users.roblox.com/v1/users/search?keyword=" + encodeURIComponent(q) + "&limit=10"; },
-  head:   function(id, s){ s = s || 420; return "https://www.roblox.com/headshot-thumbnail/image?userId=" + encodeURIComponent(id) + "&width=" + s + "&height=" + s + "&format=png"; }
+  user:    function(id){ return "https://users.roblox.com/v1/users/" + encodeURIComponent(id); },
+  search:  function(q){ return "https://users.roblox.com/v1/users/search?keyword=" + encodeURIComponent(q) + "&limit=10"; },
+  byName:  function(n){ return "https://api.roblox.com/users/get-by-username?username=" + encodeURIComponent(n); },
+  head:    function(id, s){ s = s || 420; return "https://www.roblox.com/headshot-thumbnail/image?userId=" + encodeURIComponent(id) + "&width=" + s + "&height=" + s + "&format=png"; }
 };
 function proxied(u){ return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); }
 
@@ -348,49 +349,65 @@ function getJSON(url){
     .catch(function(){ return null; });
 }
 
+function pickList(data){
+  if(!data) return [];
+  if(Array.isArray(data.data)) return data.data;
+  if(Array.isArray(data.users)) return data.users;
+  if(Array.isArray(data)) return data;
+  return [];
+}
+
+/* ユーザー名からアカウントを解決（完全一致のみ） */
+function resolveByName(name){
+  var lower = name.toLowerCase();
+  return getJSON(API.search(name)).then(function(data){
+    var hit = null;
+    pickList(data).forEach(function(u){
+      if(!hit && u && u.name && String(u.name).toLowerCase() === lower) hit = u;
+    });
+    if(hit) return { id: String(hit.id), name: hit.name, displayName: hit.displayName || hit.name };
+    // 旧APIでの逆引きフォールバック
+    return getJSON(API.byName(name)).then(function(u){
+      if(u && (u.Id || u.id)){
+        return { id: String(u.Id || u.id), name: u.Username || u.name, displayName: u.Username || u.name };
+      }
+      return null;
+    });
+  });
+}
+
 /* --- ログインゲート --- */
 var gate = document.getElementById("gate");
-var idInput = document.getElementById("idInput");
+var nameInput = document.getElementById("nameInput");
 var loginBtn = document.getElementById("loginBtn");
 var gateErr = document.getElementById("gateErr");
 var app = document.getElementById("app");
 
-idInput.addEventListener("input", function(){
-  idInput.value = idInput.value.replace(/\D/g, "").slice(0, 20);
-  loginBtn.disabled = idInput.value.length < 1;
+nameInput.addEventListener("input", function(){
+  var v = nameInput.value.replace(/[^A-Za-z0-9_]/g, "").slice(0, 20);
+  if(nameInput.value !== v) nameInput.value = v;
+  loginBtn.disabled = v.length < 3;
   gateErr.textContent = "";
 });
-idInput.addEventListener("keydown", function(e){
+nameInput.addEventListener("keydown", function(e){
   if(e.key === "Enter" && !loginBtn.disabled) loginBtn.click();
 });
 
-function imageExists(url){
-  return new Promise(function(res){
-    var img = new Image();
-    img.onload = function(){ res(img.naturalWidth > 1); };
-    img.onerror = function(){ res(false); };
-    img.src = url + "&_=" + Date.now();
-    setTimeout(function(){ res(false); }, 8000);
-  });
-}
-
 loginBtn.addEventListener("click", function(){
-  var id = idInput.value.trim();
-  if(!id) return;
+  var name = nameInput.value.trim();
+  if(name.length < 3){
+    gateErr.textContent = "3文字以上で入力してください。";
+    return;
+  }
   loginBtn.disabled = true;
   loginBtn.textContent = "確認中…";
   gateErr.textContent = "";
 
-  getJSON(API.user(id)).then(function(u){
-    if(u && u.id) return { id: String(u.id), name: u.name, displayName: u.displayName || u.name };
-    return imageExists(API.head(id, 150)).then(function(ok){
-      return ok ? { id: id, name: "Player" + id, displayName: "Player" + id } : null;
-    });
-  }).then(function(account){
+  resolveByName(name).then(function(account){
     loginBtn.textContent = "ログイン";
     loginBtn.disabled = false;
     if(!account){
-      gateErr.textContent = "そのIDのアカウントは見つかりませんでした。";
+      gateErr.textContent = "「" + name + "」というアカウントは見つかりませんでした。";
       return;
     }
     try{ localStorage.setItem("rbx_account", JSON.stringify(account)); }catch(e){}
@@ -476,12 +493,7 @@ function doSearch(q){
 
   getJSON(API.search(q)).then(function(data){
     if(my !== seq) return null;
-    var list = [];
-    if(data){
-      if(Array.isArray(data.data)) list = data.data;
-      else if(Array.isArray(data.users)) list = data.users;
-      else if(Array.isArray(data)) list = data;
-    }
+    var list = pickList(data);
     if(!list.length && /^\d+$/.test(q)){
       return getJSON(API.user(q)).then(function(u){
         if(my !== seq) return null;
@@ -521,6 +533,8 @@ try{
   var saved = JSON.parse(localStorage.getItem("rbx_account") || "null");
   if(saved && saved.id) enter(saved);
 }catch(e){}
+
+nameInput.focus();
 
 }
 
