@@ -1,137 +1,143 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head>
+    <head>
+        <title>Robux&#x3092;&#x8CB5;&#x3046;</title>
+        <link rel="preconnect" href="https://images.rbxcdn.com" />
+        <link rel="preconnect" href="https://css.rbxcdn.com" />
+        <link rel="preconnect" href="https://js.rbxcdn.com" />
+        <link rel="preconnect" href="https://economy.roblox.com" />
+        <link rel="preconnect" href="https://apis.roblox.com" />
+
+<link href="https://images.rbxcdn.com/e854eb7b2951ac03edba9a2681032bba.ico" rel="icon" />
+<link rel="canonical" href="https://www.roblox.com/ja/upgrades/robux?ctx=navpopover" />
+
+<meta http-equiv="X-UA-Compatible" content="IE=edge,requiresActiveX=true" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Robuxを購う</title>
-<link rel="preconnect" href="https://css.rbxcdn.com">
-<link rel="preconnect" href="https://images.rbxcdn.com">
-<link rel="stylesheet" href="https://css.rbxcdn.com/e1fd6307af4f760271d32305a4ceb11e1c38ebe1aee501edcacb46437f9f7099-FoundationCss.css">
-<link rel="stylesheet" href="https://css.rbxcdn.com/221ade875d1e8b815363ae697e20ceef32c90fffec39186f59d1cdc43f9b25c0-StyleGuide.css">
-<link rel="stylesheet" href="https://css.rbxcdn.com/53a34b1d230a0ae478fd021359f98d77bb0e35c63ba3616f13f014411145f3f4-Builder.css">
-<link rel="stylesheet" href="https://css.rbxcdn.com/11f18daeb1f4bb97744bb5e001501f6d19e24bd1a8a4a001dfc47dd73c7e499d-PriceTag.css">
-<link rel="stylesheet" href="https://css.rbxcdn.com/b2bb8b68f1a670c7bf55ceb6d687ad54473c4d56fb0e59a5c60a2e37aafe6970-RobuxRedesign.css">
-</head>
-<body id="rbx-body" dir="ltr" class="rbx-body theme-default builder-font">
-<script>
-(function(){
-"use strict";
+<meta name="author" content="Roblox Corporation" />
+<meta name="description" content="Robux&#xFF08;&#x30ED;&#x30D0;&#x30C3;&#x30AF;&#x30B9;&#xFF09;&#x3067;&#x30A2;&#x30D0;&#x30BF;&#x30FC;&#x306E;&#x30A2;&#x30C3;&#x30D7;&#x30B0;&#x30EC;&#x30FC;&#x30C9;&#x3084;&#x30D0;&#x30FC;&#x30C1;&#x30E3;&#x30EB;&#x7A7A;&#x9593;&#x5185;&#x3067;&#x306E;&#x7279;&#x6B8A;&#x80FD;&#x529B;&#x3092;&#x8CFC;&#x5165;&#x3067;&#x304D;&#x307E;&#x3059;&#x3002;" />
+<meta name="apple-itunes-app" content="app-id=431946152" />
+<link rel="apple-touch-icon" href="https://images.rbxcdn.com/905bd722ee0a6ceda3caacde54c0b081.png" />
 
-/* ===== 自前CSS（本家CSSを補完） ===== */
-var CSS = `
-html,body{background:#fff;color:#191b1f}
-body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,"Hiragino Sans","Yu Gothic",sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer}
+<meta name="user-data"
+      data-userid=""
+      data-name=""
+      data-displayName=""
+      data-isunder13="true"
+      data-created="01/01/2024 00:00:00"
+      data-ispremiumuser="false"
+      data-membership=""
+      data-hasverifiedbadge="false"/>
 
-#header.rbx-header{background:#232527!important;height:52px!important;position:sticky;top:0;z-index:900;color:#fff}
-#header .container-fluid{display:flex!important;align-items:center;height:52px;padding:0 10px;gap:6px;max-width:100%}
-#header .rbx-navbar-header{display:flex;align-items:center;gap:2px;float:none!important}
-#header .navbar-header{float:none!important;display:flex;align-items:center}
-#header .navbar-brand{float:none!important;display:flex;align-items:center;height:52px;padding:0 8px 0 0;margin:0}
-#header .icon-logo,#header .icon-logo-r{display:block;background-image:none!important;background-color:#fff!important}
-#header .icon-logo{width:19px;height:19px;border-radius:3px;transform:rotate(-8deg)}
-#header .icon-logo-r{display:none}
-#header #header-menu-icon .menu-button{background:none;border:0;color:#fff;padding:6px 8px;border-radius:5px;font-size:16px;line-height:1}
-#header .icon-nav-menu:before{content:"\\2630";font-size:16px}
-#header ul.nav.rbx-navbar{display:flex!important;float:none!important;margin:0!important;padding:0;list-style:none;gap:1px;width:auto!important;position:static!important}
-#header ul.nav.rbx-navbar li{list-style:none;float:none}
-#header ul.nav.rbx-navbar a.nav-menu-title{display:block;font-size:13px;font-weight:600;padding:7px 10px;border-radius:5px;color:#dfe3e6!important;line-height:1.3}
-#header ul.nav.rbx-navbar a.nav-menu-title:hover{background:rgba(255,255,255,.13);color:#fff!important}
-#right-navigation-header{margin-left:auto;display:flex;align-items:center;gap:6px}
-.hsearch{display:flex;align-items:center;background:rgba(255,255,255,.15);border-radius:5px;height:32px;padding:0 8px;gap:5px;width:210px}
-.hsearch input{flex:1;min-width:0;background:none;border:0;color:#fff;font-size:13px;outline:none}
-.hsearch input::placeholder{color:#c6cace}
-.hsearch button{background:none;border:0;color:#fff;padding:2px;font-size:13px;opacity:.9}
-@media(max-width:760px){.hsearch{width:120px}}
-@media(max-width:520px){.hsearch{display:none}}
-.rico{width:32px;height:32px;border-radius:5px;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;font-size:13px;border:0}
-.rico:hover{background:rgba(255,255,255,.22)}
-.rpill{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.14);border-radius:16px;padding:4px 10px 4px 7px;font-weight:700;font-size:13px;color:#fff}
-.rpill:hover{background:rgba(255,255,255,.22)}
-.rbux{display:inline-block;width:15px;height:18px;flex:0 0 auto;background:linear-gradient(160deg,#79e0ae,#00a968);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);position:relative}
-.rbux::after{content:"";position:absolute;inset:3.6px 4.2px;background:rgba(255,255,255,.9);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
-.acct{position:relative}
-.acct-btn{width:32px;height:32px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,.28);background:#3d4144;padding:0;display:block}
-.acct-btn img{width:100%;height:100%;object-fit:cover;display:block}
-.acct-menu{position:absolute;right:0;top:40px;min-width:190px;background:#fff;color:#191b1f;border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.28);padding:5px;display:none;font-size:13px;z-index:999}
-.acct-menu.on{display:block}
-.acct-menu .who{padding:7px 9px 9px;border-bottom:1px solid #e0e3e6;margin-bottom:5px}
-.acct-menu .who b{display:block;font-size:13.5px}
-.acct-menu .who span{color:#5c6570;font-size:12px}
-.acct-menu a,.acct-menu button{display:block;width:100%;text-align:left;background:none;border:0;font-size:13px;padding:7px 9px;border-radius:4px;color:#191b1f}
-.acct-menu a:hover,.acct-menu button:hover{background:#f2f4f5}
+<meta name="locale-data"
+      data-language-code="ja_jp"
+      data-language-name="&#x65E5;&#x672C;&#x8A9E;"
+      data-url-locale="ja"
+      data-override-language-header="false" />
+<meta name="device-meta"
+      data-device-type="computer"
+      data-operating-system="windows"
+      data-is-in-app="false"
+      data-is-desktop="true"
+      data-is-phone="false"
+      data-is-tablet="false"
+      data-is-console="false"
+      data-is-android-app="false"
+      data-is-ios-app="false"
+      data-is-uwp-app="false"
+      data-is-xbox-app="false"
+      data-is-amazon-app="false"
+      data-is-win32-app="false"
+      data-is-studio="false"
+      data-is-game-client-browser="false"
+      data-is-ios-device="false"
+      data-is-android-device="false"
+      data-is-universal-app="false"
+      data-app-type="unknown"
+      data-is-chrome-os="false"
+      data-is-pcgdk-app="false"
+      data-is-samsung-galaxy-store-app="false"
+/>
+<meta name="environment-meta" data-domain="roblox.com" data-is-testing-site="false" />
+<meta name="page-meta" data-internal-page-name="LeanerRobuxRedesignModel" />
+<meta name="core-content-data" data-app-mode="Select" />
 
-main.container-main{display:block!important;max-width:1000px;margin:0 auto;padding:22px 16px 56px}
-#content{max-width:100%}
-h1.pg{font-size:31px;line-height:1.15;letter-spacing:-.7px;margin:6px 0 10px;font-weight:700}
-@media(max-width:600px){h1.pg{font-size:23px;letter-spacing:-.4px}}
-p.pgsub{margin:0;color:#3d4348;font-size:14px}
-p.promo{margin:8px 0 0;color:#00a94f;font-weight:700;font-size:13.5px}
-h2.sec{font-size:17px;font-weight:700;margin:30px 0 10px;letter-spacing:-.2px}
-.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
-.card{border:1px solid #e0e3e6;border-radius:7px;padding:12px;display:flex;flex-direction:column;gap:6px;background:#fff;position:relative;transition:border-color .12s,box-shadow .12s;min-height:112px}
-.card:hover{border-color:#00a2ff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-.amt{display:flex;align-items:center;gap:6px;font-size:21px;font-weight:700;letter-spacing:-.4px}
-.amt .rbux{width:19px;height:22px}
-.card.plus .amt{font-size:14px;letter-spacing:0}
-.bonus{font-size:11.5px;font-weight:700;color:#00a94f}
-.tag{position:absolute;top:-8px;left:9px;background:#00a94f;color:#fff;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:12px}
-.benefits{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
-.benefits li{font-size:11.5px;color:#464c52;display:flex;gap:6px;line-height:1.35}
-.benefits li::before{content:"✓";color:#00a94f;font-weight:800;flex:0 0 auto}
-.price{margin-top:auto;font-size:15px;font-weight:700}
-.price s{font-size:11.5px;font-weight:500;color:#9aa3ab;margin-left:5px}
-.note{font-size:11px;color:#5c6570;margin-top:-3px}
+<link rel="stylesheet" data-bundlename="FoundationCss" href="https://css.rbxcdn.com/e1fd6307af4f760271d32305a4ceb11e1c38ebe1aee501edcacb46437f9f7099-FoundationCss.css" />
+<link rel="stylesheet" data-bundlename="StyleGuide" href="https://css.rbxcdn.com/221ade875d1e8b815363ae697e20ceef32c90fffec39186f59d1cdc43f9b25c0-StyleGuide.css" />
+<link rel="stylesheet" data-bundlename="Builder" href="https://css.rbxcdn.com/53a34b1d230a0ae478fd021359f98d77bb0e35c63ba3616f13f014411145f3f4-Builder.css" />
+<link rel="stylesheet" data-bundlename="PriceTag" href="https://css.rbxcdn.com/11f18daeb1f4bb97744bb5e001501f6d19e24bd1a8a4a001dfc47dd73c7e499d-PriceTag.css" />
+<link rel="stylesheet" data-bundlename="RobuxRedesign" href="https://css.rbxcdn.com/b2bb8b68f1a670c7bf55ceb6d687ad54473c4d56fb0e59a5c60a2e37aafe6970-RobuxRedesign.css" />
 
-.sendbox{border:1px solid #e0e3e6;border-radius:7px;padding:14px}
-.sendrow{display:flex;gap:8px}
-.sendrow input{flex:1;min-width:0}
-input[type=text],input[type=number]{width:100%;padding:9px 11px;border:1px solid #c9d0d5;border-radius:5px;font-size:15px;font-family:inherit;background:#fff;color:#191b1f}
-input:focus{outline:2px solid #b6e0ff;outline-offset:1px;border-color:#00a2ff}
-.btn{border:0;border-radius:5px;padding:9px 16px;font-size:13.5px;font-weight:700;background:#00a94f;color:#fff;white-space:nowrap}
-.btn:hover{background:#009445}
-.btn:disabled{background:#c3cad0;cursor:default}
-.results{margin-top:8px;display:flex;flex-direction:column;gap:1px;max-height:240px;overflow:auto}
-.results:empty{display:none}
-.row{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:5px;background:none;border:0;width:100%;text-align:left;font-size:13.5px}
-.row:hover{background:#f2f4f5}
-.row img{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#e6e9eb;flex:0 0 auto}
-.row .nm{font-weight:700;line-height:1.2}
-.row .un{color:#5c6570;font-size:11.5px}
-.hint{color:#5c6570;font-size:12.5px;padding:7px 2px}
-.chosen{display:none;align-items:center;gap:9px;margin-top:10px;padding:8px 10px;border:1px solid #e0e3e6;border-radius:5px;font-size:12.5px;color:#5c6570}
-.chosen.on{display:flex}
-.chosen img{width:28px;height:28px;border-radius:50%;object-fit:cover}
-.chosen b{display:block;color:#191b1f;font-size:13px;line-height:1.2}
-.amtrow{display:none;align-items:center;gap:8px;margin-top:10px;max-width:240px}
-.amtrow.on{display:flex}
-.amtrow input{width:110px}
-.amtrow span{font-size:12.5px;color:#5c6570}
-.err{color:#c81e1e;font-size:12px;margin:8px 0 0;min-height:14px}
-
-footer#footer-container{display:block!important;border-top:1px solid #e0e3e6;padding:26px 16px 40px;font-size:11.5px;color:#5c6570}
-.fw{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:7px 20px}
-footer a:hover{text-decoration:underline;color:#191b1f}
-.copy{max-width:1000px;margin:14px auto 0;font-size:11px;color:#9aa3ab}
-
-#gate{position:fixed;inset:0;z-index:2000;background:rgba(20,22,24,.92);display:flex;align-items:center;justify-content:center;padding:18px}
+<style>
+/* ===== 追加分（ゲート・検索・フォールバック） ===== */
+#gate{position:fixed;inset:0;z-index:99999;background:rgba(18,20,22,.93);display:flex;align-items:center;justify-content:center;padding:18px;font-family:"Helvetica Neue",Helvetica,Arial,"Hiragino Sans","Yu Gothic",sans-serif}
 #gate.off{display:none}
-.gc{background:#fff;border-radius:8px;padding:24px 22px;width:100%;max-width:352px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
-.glogo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.5px;margin-bottom:2px}
+.gc{background:#fff;border-radius:8px;padding:24px 22px;width:100%;max-width:352px;box-shadow:0 20px 50px rgba(0,0,0,.45);color:#191b1f;font-size:14px}
+.glogo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.5px}
 .glogo .mk{width:22px;height:22px;background:#191b1f;border-radius:3px;display:grid;place-items:center;transform:rotate(-8deg)}
 .glogo .mk::after{content:"";width:8px;height:8px;background:#fff;border-radius:1px;transform:rotate(8deg)}
 .gc h2{font-size:19px;margin:14px 0 4px}
 .gc p.s{color:#5c6570;font-size:12.5px;margin:0 0 16px;line-height:1.5}
 .gc label{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px}
-.gc .btn{width:100%;padding:11px;font-size:14px;margin-top:14px}
+.gc input{width:100%;padding:10px 12px;border:1px solid #c9d0d5;border-radius:5px;font-size:16px;box-sizing:border-box}
+.gc input:focus{outline:2px solid #b6e0ff;border-color:#00a2ff}
+.gbtn{width:100%;padding:11px;font-size:14px;font-weight:700;border:0;border-radius:5px;background:#00a94f;color:#fff;margin-top:14px;cursor:pointer}
+.gbtn:disabled{background:#c3cad0;cursor:default}
 .gerr{color:#c81e1e;font-size:12px;min-height:16px;margin:9px 0 0}
 .gfoot{font-size:11px;color:#9aa3ab;margin-top:12px;line-height:1.5}
-#bootErr{position:fixed;left:0;right:0;bottom:0;background:#c81e1e;color:#fff;font-size:12px;padding:8px 12px;z-index:5000;display:none}
-`;
 
-/* ===== マークアップ ===== */
-var HTML = `
+#rbx-acct{position:relative;margin-left:8px}
+#rbx-acct .ab{width:32px;height:32px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,.3);background:#3d4144;padding:0;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+#rbx-acct .ab img{width:100%;height:100%;object-fit:cover;display:block}
+#rbx-acct .mn{position:absolute;right:0;top:40px;min-width:190px;background:#fff;color:#191b1f;border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.28);padding:5px;display:none;font-size:13px;z-index:9999;text-align:left}
+#rbx-acct .mn.on{display:block}
+#rbx-acct .mn .w{padding:7px 9px 9px;border-bottom:1px solid #e0e3e6;margin-bottom:5px}
+#rbx-acct .mn .w b{display:block;font-size:13.5px}
+#rbx-acct .mn .w span{color:#5c6570;font-size:12px}
+#rbx-acct .mn a,#rbx-acct .mn button{display:block;width:100%;text-align:left;background:none;border:0;font-size:13px;padding:7px 9px;border-radius:4px;color:#191b1f;text-decoration:none;cursor:pointer}
+#rbx-acct .mn a:hover,#rbx-acct .mn button:hover{background:#f2f4f5}
+
+.fbw{max-width:1000px;margin:0 auto;padding:22px 16px 50px;font-family:"Helvetica Neue",Helvetica,Arial,"Hiragino Sans","Yu Gothic",sans-serif;color:#191b1f}
+.fbh1{font-size:30px;line-height:1.15;letter-spacing:-.7px;margin:6px 0 10px;font-weight:700}
+.fbsub{margin:0;color:#3d4348;font-size:14px}
+.fbpromo{margin:8px 0 0;color:#00a94f;font-weight:700;font-size:13.5px}
+.fbh2{font-size:17px;font-weight:700;margin:30px 0 10px}
+.fbg{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.fbc{border:1px solid #e0e3e6;border-radius:7px;padding:12px;display:flex;flex-direction:column;gap:6px;background:#fff;position:relative;text-decoration:none;color:inherit;min-height:110px}
+.fbc:hover{border-color:#00a2ff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.fba{display:flex;align-items:center;gap:6px;font-size:21px;font-weight:700}
+.fbb{font-size:11.5px;font-weight:700;color:#00a94f}
+.fbt{position:absolute;top:-8px;left:9px;background:#00a94f;color:#fff;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:12px}
+.fbp{margin-top:auto;font-size:15px;font-weight:700}
+.fbn{font-size:11px;color:#5c6570;margin-top:-3px}
+.fbsend{border:1px solid #e0e3e6;border-radius:7px;padding:14px}
+.fbrow{display:flex;gap:8px}
+.fbrow input{flex:1;min-width:0;padding:9px 11px;border:1px solid #c9d0d5;border-radius:5px;font-size:15px;box-sizing:border-box}
+.fbbtn{border:0;border-radius:5px;padding:9px 16px;font-size:13.5px;font-weight:700;background:#00a94f;color:#fff;white-space:nowrap;cursor:pointer}
+.fbbtn:disabled{background:#c3cad0;cursor:default}
+.fbres{margin-top:8px;display:flex;flex-direction:column;gap:1px;max-height:240px;overflow:auto}
+.fbres:empty{display:none}
+.fbuser{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:5px;background:none;border:0;width:100%;text-align:left;font-size:13.5px;cursor:pointer}
+.fbuser:hover{background:#f2f4f5}
+.fbuser img{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#e6e9eb;flex:0 0 auto}
+.fbuser .n{font-weight:700;line-height:1.2}
+.fbuser .u{color:#5c6570;font-size:11.5px}
+.fbhint{color:#5c6570;font-size:12.5px;padding:7px 2px}
+.fbchosen{display:none;align-items:center;gap:9px;margin-top:10px;padding:8px 10px;border:1px solid #e0e3e6;border-radius:5px;font-size:12.5px;color:#5c6570}
+.fbchosen.on{display:flex}
+.fbchosen img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.fbchosen b{display:block;color:#191b1f;font-size:13px}
+.fbamt{display:none;align-items:center;gap:8px;margin-top:10px;max-width:240px}
+.fbamt.on{display:flex}
+.fbamt input{width:110px;padding:8px 10px;border:1px solid #c9d0d5;border-radius:5px}
+.fberr{color:#c81e1e;font-size:12px;margin:8px 0 0;min-height:14px}
+.rbx{display:inline-block;width:16px;height:19px;flex:0 0 auto;background:linear-gradient(160deg,#79e0ae,#00a968);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);position:relative}
+.rbx::after{content:"";position:absolute;inset:3.8px 4.4px;background:rgba(255,255,255,.9);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+#bootErr{position:fixed;left:0;right:0;bottom:0;background:#c81e1e;color:#fff;font-size:12px;padding:8px 12px;z-index:99999;display:none}
+</style>
+</head>
+<body id="rbx-body" dir="ltr" class="rbx-body theme-default builder-font">
+
 <div id="gate">
   <div class="gc">
     <div class="glogo"><span class="mk"></span>Roblox</div>
@@ -139,228 +145,89 @@ var HTML = `
     <p class="s">アカウント名を入力してください。存在するアカウントならRobuxページに入れます。</p>
     <label for="nameInput">アカウント名</label>
     <input id="nameInput" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="例: Roblox">
-    <button id="loginBtn" class="btn" disabled>ログイン</button>
+    <button id="loginBtn" class="gbtn" disabled>ログイン</button>
     <p class="gerr" id="gateErr"></p>
     <p class="gfoot">英数字とアンダースコア（_）のみ。3文字以上。</p>
   </div>
 </div>
 
+<meta name="csrf-token" data-token="" />
+
+<div id="image-retry-data" data-image-retry-max-times="30" data-image-retry-timer="500"></div>
+<div id="http-retry-data" data-http-retry-max-timeout="0" data-http-retry-base-timeout="0" data-http-retry-max-times="1"></div>
+
 <div id="wrap" class="wrap no-gutter-ads logged-in">
-  <div id="navigation-container" class="builder-font">
-    <div id="header" class="navbar-fixed-top rbx-header" role="navigation">
-      <div class="container-fluid">
-        <div class="rbx-navbar-header">
-          <div id="header-menu-icon" class="rbx-nav-collapse">
-            <button type="button" class="btn-navigation-nav-menu-md menu-button"><span class="icon-nav-menu"></span></button>
-          </div>
-          <div class="navbar-header">
-            <a id="nav-logo-link" class="navbar-brand" href="https://www.roblox.com/home" target="_blank" rel="noopener"><span class="icon-logo"></span><span class="icon-logo-r"></span></a>
-          </div>
-        </div>
-        <ul class="nav rbx-navbar hidden-xs hidden-sm col-md-5 col-lg-4">
-          <li><a id="nav-charts-md-link" class="font-header-2 nav-menu-title text-header" href="https://www.roblox.com/charts" target="_blank" rel="noopener">ランキング</a></li>
-          <li><a id="nav-marketplace-md-link" class="font-header-2 nav-menu-title text-header" href="https://www.roblox.com/catalog" target="_blank" rel="noopener">マーケットプレイス</a></li>
-          <li><a id="header-develop-md-link" class="font-header-2 nav-menu-title text-header" href="https://www.roblox.com/develop" target="_blank" rel="noopener">制作</a></li>
-          <li id="navigation-robux-container"></li>
-        </ul>
-        <div id="right-navigation-header">
-          <form class="hsearch" id="hsearch">
-            <input id="hsearchInput" type="text" placeholder="検索" autocomplete="off">
-            <button type="submit">&#128269;</button>
-          </form>
-          <a class="rico" href="https://www.roblox.com/my/messages/#!/inbox" target="_blank" rel="noopener">&#128172;</a>
-          <a class="rpill" href="https://www.roblox.com/upgrades/robux" target="_blank" rel="noopener"><span class="rbux"></span>0</a>
-          <div class="acct">
-            <button class="acct-btn" id="acctBtn" aria-label="アカウント"><img id="avatar" alt=""></button>
-            <div class="acct-menu" id="acctMenu">
-              <div class="who"><b id="menuName">—</b><span id="menuId"></span></div>
-              <a id="menuProfile" href="#" target="_blank" rel="noopener">プロフィール</a>
-              <a href="https://www.roblox.com/my/account" target="_blank" rel="noopener">設定</a>
-              <a href="https://www.roblox.com/transfers" target="_blank" rel="noopener">送金履歴</a>
-              <button id="logoutBtn">ログアウト</button>
+  <div id="navigation-partial" style="display: none; height: 0;">
+    <div id="navigation-container" class="builder-font">
+      <div id="top-app-banner"></div>
+      <div id="header" class="navbar-fixed-top rbx-header" role="navigation">
+        <div class="container-fluid">
+          <div class="rbx-navbar-header">
+            <div id="header-menu-icon" class="rbx-nav-collapse">
+              <button type="button" class="btn-navigation-nav-menu-md menu-button"><span class="icon-nav-menu"></span></button>
+            </div>
+            <div class="navbar-header">
+              <a id="nav-logo-link" class="navbar-brand" href="https://www.roblox.com/home" target="_blank" rel="noopener">
+                <span class="icon-logo"></span><span class="icon-logo-r"></span>
+              </a>
+              <div id="age-badge-container"></div>
             </div>
           </div>
+          <ul class="nav rbx-navbar hidden-xs hidden-sm col-md-5 col-lg-4">
+            <li><a id="nav-charts-md-link" class="font-header-2 nav-menu-title text-header" href="https://www.roblox.com/charts" target="_blank" rel="noopener">ランキング</a></li>
+            <li><a id="nav-marketplace-md-link" class="font-header-2 nav-menu-title text-header" href="https://www.roblox.com/catalog" target="_blank" rel="noopener">マーケットプレイス</a></li>
+            <li><a id="header-develop-md-link" class="font-header-2 nav-menu-title text-header" href="https://www.roblox.com/develop" target="_blank" rel="noopener">制作</a></li>
+            <li id="navigation-robux-container"></li>
+          </ul>
+          <div id="right-navigation-header"></div>
         </div>
       </div>
+      <div id="left-navigation-container"></div>
+      <div id="navigation-account-switcher-container"></div>
     </div>
   </div>
 
-  <main class="container-main content-no-ads" id="container-main">
-    <div class="alert-container"></div>
+  <main class="container-main content-no-ads" id="container-main" tabindex="-1">
+    <div class="alert-container"><div id="account-security-prompt-container"></div></div>
     <div class="content" id="content">
-      <div id="robux-redesign-page" class="robux-redesign-page">
-
-        <h1 class="pg">もっとRobuxを手に入れよう</h1>
-        <p class="pgsub">Robuxでアバターのアップグレードやバーチャル空間内での特殊能力を購入できます。</p>
-        <p class="promo">期間限定：Robuxパッケージが最大25%増量</p>
-
-        <h2 class="sec">Robuxを送信</h2>
-        <div class="sendbox">
-          <div class="sendrow">
-            <input id="playerSearch" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ユーザー名またはIDで検索">
-            <button class="btn" id="sendBtn" disabled>送信</button>
-          </div>
-          <div class="results" id="results"></div>
-          <div class="chosen" id="chosen"></div>
-          <div class="amtrow" id="amtWrap">
-            <input id="amount" type="number" min="1" step="1" placeholder="100"><span>Robux</span>
-          </div>
-          <p class="err" id="sendErr"></p>
-        </div>
-
-        <h2 class="sec">Roblox Plus</h2>
-        <div class="grid">
-          <a class="card plus" href="https://www.roblox.com/plus" target="_blank" rel="noopener">
-            <div class="amt">Roblox Plus</div>
-            <ul class="benefits"><li>プライベートサーバー</li><li>Robuxの送金</li><li>トレード・再販</li></ul>
-            <div class="price">¥800</div>
-            <div class="note">1か月ごと</div>
-          </a>
-          <a class="card plus" href="https://www.roblox.com/plus" target="_blank" rel="noopener">
-            <div class="amt">Roblox Plus</div>
-            <ul class="benefits"><li>プライベートサーバー</li><li>10%オフ</li><li>トレード・再販</li></ul>
-            <div class="price">¥1,900<s>¥2,400</s></div>
-            <div class="note">3か月ごと</div>
-          </a>
-          <a class="card plus" href="https://www.roblox.com/plus" target="_blank" rel="noopener">
-            <div class="amt">Roblox Plus</div>
-            <ul class="benefits"><li>プライベートサーバー</li><li>20%オフ</li><li>トレード・再販</li></ul>
-            <div class="price">¥6,900<s>¥9,600</s></div>
-            <div class="note">12か月ごと</div>
-          </a>
-          <a class="card plus" href="https://www.roblox.com/plus" target="_blank" rel="noopener">
-            <div class="tag">ボーナス</div>
-            <div class="amt"><span class="rbux"></span>500</div>
-            <div class="bonus">毎月500 Robux付き</div>
-            <div class="price">¥1,400<s>¥1,600</s></div>
-            <div class="note">1か月ごと</div>
-          </a>
-          <a class="card plus" href="https://www.roblox.com/plus" target="_blank" rel="noopener">
-            <div class="tag">ボーナス</div>
-            <div class="amt"><span class="rbux"></span>1,000</div>
-            <div class="bonus">毎月1,000 Robux付き</div>
-            <div class="price">¥2,000<s>¥2,400</s></div>
-            <div class="note">1か月ごと</div>
-          </a>
-          <a class="card plus" href="https://www.roblox.com/plus" target="_blank" rel="noopener">
-            <div class="tag">ボーナス</div>
-            <div class="amt"><span class="rbux"></span>2,000</div>
-            <div class="bonus">毎月2,000 Robux付き</div>
-            <div class="price">¥3,520<s>¥4,000</s></div>
-            <div class="note">1か月ごと</div>
-          </a>
-        </div>
-
-        <h2 class="sec">あなたへのおすすめ</h2>
-        <div class="grid">
-          <a class="card" href="https://www.roblox.com/upgrades/robux" target="_blank" rel="noopener">
-            <div class="tag">+1,500 ボーナス</div>
-            <div class="amt"><span class="rbux"></span>24,000</div>
-            <div class="bonus">通常22,500 Robux</div>
-            <div class="price">¥31,800</div>
-            <div class="note">一回限り</div>
-          </a>
-          <a class="card" href="https://www.roblox.com/upgrades/robux" target="_blank" rel="noopener">
-            <div class="tag">+1,000 ボーナス</div>
-            <div class="amt"><span class="rbux"></span>11,000</div>
-            <div class="bonus">通常10,000 Robux</div>
-            <div class="price">¥15,800</div>
-            <div class="note">一回限り</div>
-          </a>
-          <a class="card" href="https://www.roblox.com/upgrades/robux" target="_blank" rel="noopener">
-            <div class="tag">+750 ボーナス</div>
-            <div class="amt"><span class="rbux"></span>5,250</div>
-            <div class="bonus">通常4,500 Robux</div>
-            <div class="price">¥8,000</div>
-            <div class="note">一回限り</div>
-          </a>
-          <a class="card" href="https://www.roblox.com/upgrades/robux" target="_blank" rel="noopener">
-            <div class="tag">+475 ボーナス</div>
-            <div class="amt"><span class="rbux"></span>3,625</div>
-            <div class="bonus">通常3,150 Robux</div>
-            <div class="price">¥6,000</div>
-            <div class="note">一回限り</div>
-          </a>
-          <a class="card" href="https://www.roblox.com/upgrades/robux" target="_blank" rel="noopener">
-            <div class="tag">+300 ボーナス</div>
-            <div class="amt"><span class="rbux"></span>2,000</div>
-            <div class="bonus">通常1,700 Robux</div>
-            <div class="price">¥3,200</div>
-            <div class="note">一回限り</div>
-          </a>
-        </div>
-
-        <h2 class="sec">Robuxパッケージ</h2>
-        <div class="grid">
-          <a class="card" href="https://www.roblox.com/upgrades/robux" target="_blank" rel="noopener">
-            <div class="tag">+300 ボーナス</div>
-            <div class="amt"><span class="rbux"></span>1,500</div>
-            <div class="bonus">通常1,200 Robux</div>
-            <div class="price">¥2,500</div>
-            <div class="note">一回限り</div>
-          </a>
-          <a class="card" href="https://www.roblox.com/upgrades/robux" target="_blank" rel="noopener">
-            <div class="tag">+200 ボーナス</div>
-            <div class="amt"><span class="rbux"></span>1,000</div>
-            <div class="bonus">通常800 Robux</div>
-            <div class="price">¥1,600</div>
-            <div class="note">一回限り</div>
-          </a>
-          <a class="card" href="https://www.roblox.com/upgrades/robux" target="_blank" rel="noopener">
-            <div class="tag">+100 ボーナス</div>
-            <div class="amt"><span class="rbux"></span>500</div>
-            <div class="bonus">通常400 Robux</div>
-            <div class="price">¥800</div>
-            <div class="note">一回限り</div>
-          </a>
-        </div>
-
-      </div>
+      <div id="rbx-send-host"></div>
+      <div id="robux-redesign-page" class="robux-redesign-page"></div>
+      <div robux-container-base id="robux-container-base"></div>
     </div>
   </main>
 
-  <footer id="footer-container">
-    <div class="fw">
-      <a href="https://www.roblox.com/info/about-us" target="_blank" rel="noopener">会社概要</a>
-      <a href="https://www.roblox.com/info/careers" target="_blank" rel="noopener">採用情報</a>
-      <a href="https://en.help.roblox.com/hc/ja" target="_blank" rel="noopener">ヘルプ</a>
-      <a href="https://www.roblox.com/giftcards" target="_blank" rel="noopener">ギフトカード</a>
-      <a href="https://en.help.roblox.com/hc/ja/articles/115004647846" target="_blank" rel="noopener">利用規約</a>
-      <a href="https://en.help.roblox.com/hc/ja/articles/115004630823" target="_blank" rel="noopener">プライバシーポリシー</a>
-      <a href="https://www.roblox.com/transfers" target="_blank" rel="noopener">送金</a>
-    </div>
-    <div class="copy">&copy;2026 Roblox Corporation（レプリカ）</div>
-  </footer>
+  <footer class="container-footer" id="footer-container"></footer>
 </div>
+
+<div id="chat-container" class="chat chat-container"></div>
+<div id="cookie-banner-wrapper" class="cookie-banner-wrapper"></div>
 <div id="bootErr"></div>
-`;
 
-/* ===== 起動 ===== */
-function boot(){
-  var st = document.createElement("style");
-  st.textContent = CSS;
-  document.head.appendChild(st);
-  document.body.insertAdjacentHTML("beforeend", HTML);
-  init();
-}
+<script>
+(function(){
+"use strict";
 
-/* ===== ロジック ===== */
-function init(){
-
+/* ---------- API ---------- */
 var API = {
-  user:   function(id){ return "https://users.roblox.com/v1/users/" + encodeURIComponent(id); },
   search: function(q){ return "https://users.roblox.com/v1/users/search?keyword=" + encodeURIComponent(q) + "&limit=10"; },
+  user:   function(id){ return "https://users.roblox.com/v1/users/" + encodeURIComponent(id); },
   byName: function(n){ return "https://api.roblox.com/users/get-by-username?username=" + encodeURIComponent(n); },
-  head:   function(id, s){ s = s || 420; return "https://www.roblox.com/headshot-thumbnail/image?userId=" + encodeURIComponent(id) + "&width=" + s + "&height=" + s + "&format=png"; }
+  head:   function(id, s){ s = s || 150; return "https://www.roblox.com/headshot-thumbnail/image?userId=" + encodeURIComponent(id) + "&width=" + s + "&height=" + s + "&format=png"; }
 };
-function px(u){ return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); }
+function prox(u){ return [
+  u,
+  "https://api.allorigins.win/raw?url=" + encodeURIComponent(u),
+  "https://corsproxy.io/?url=" + encodeURIComponent(u)
+]; }
 
-function getJSON(url){
-  return fetch(url, {headers:{accept:"application/json"}, mode:"cors"})
+function tryFetch(urls, i){
+  if(i >= urls.length) return Promise.resolve({ ok:false, data:null });
+  return fetch(urls[i], {headers:{accept:"application/json"}})
     .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-    .catch(function(){ return fetch(px(url)).then(function(r){ return r.ok ? r.json() : null; }); })
-    .catch(function(){ return null; });
+    .then(function(d){ return { ok:true, data:d }; })
+    .catch(function(){ return tryFetch(urls, i + 1); });
 }
+function getJSON(url){ return tryFetch(prox(url), 0); }
 
 function listOf(d){
   if(!d) return [];
@@ -370,12 +237,11 @@ function listOf(d){
   return [];
 }
 
-/* ---- ゲート ---- */
+/* ---------- ゲート ---------- */
 var gate = document.getElementById("gate");
 var nameInput = document.getElementById("nameInput");
 var loginBtn = document.getElementById("loginBtn");
 var gateErr = document.getElementById("gateErr");
-var wrap = document.getElementById("wrap");
 
 nameInput.addEventListener("input", function(){
   var v = nameInput.value.replace(/[^A-Za-z0-9_]/g, "").slice(0, 20);
@@ -387,18 +253,26 @@ nameInput.addEventListener("keydown", function(e){
   if(e.key === "Enter" && !loginBtn.disabled) loginBtn.click();
 });
 
-function resolveByName(name){
+function resolveUser(name){
   var low = name.toLowerCase();
-  return getJSON(API.search(name)).then(function(d){
-    var hit = null;
-    listOf(d).forEach(function(u){
-      if(!hit && u && u.name && String(u.name).toLowerCase() === low) hit = u;
+  return getJSON(API.search(name)).then(function(res){
+    if(!res.ok) return getJSON(API.byName(name)).then(function(r2){
+      if(r2.ok && r2.data && (r2.data.Id || r2.data.id)){
+        var u = r2.data;
+        return { status:"ok", user:{ id:String(u.Id || u.id), name:u.Username || u.name, displayName:u.Username || u.name } };
+      }
+      return { status:"neterr" };
     });
-    if(hit) return { id: String(hit.id), name: hit.name, displayName: hit.displayName || hit.name };
-    return getJSON(API.byName(name)).then(function(u){
-      if(u && (u.Id || u.id)) return { id: String(u.Id || u.id), name: u.Username || u.name, displayName: u.Username || u.name };
-      return null;
+    var list = listOf(res.data).filter(function(u){ return u && u.id && u.name; });
+    var exact = null, prefix = null;
+    list.forEach(function(u){
+      var n = String(u.name).toLowerCase();
+      if(n === low && !exact) exact = u;
+      else if(n.indexOf(low) === 0 && !prefix) prefix = u;
     });
+    var pick = exact || (list.length === 1 ? list[0] : null) || prefix || null;
+    if(pick) return { status:"ok", user:{ id:String(pick.id), name:pick.name, displayName:pick.displayName || pick.name } };
+    return { status:"none" };
   });
 }
 
@@ -408,45 +282,127 @@ loginBtn.addEventListener("click", function(){
   loginBtn.disabled = true;
   loginBtn.textContent = "確認中…";
   gateErr.textContent = "";
-  resolveByName(name).then(function(acc){
+
+  resolveUser(name).then(function(r){
     loginBtn.textContent = "ログイン";
     loginBtn.disabled = false;
-    if(!acc){ gateErr.textContent = "「" + name + "」というアカウントは見つかりませんでした。"; return; }
-    try{ localStorage.setItem("rbx_account", JSON.stringify(acc)); }catch(e){}
-    enter(acc);
+    if(r.status === "none"){ gateErr.textContent = "「" + name + "」というアカウントは見つかりませんでした。"; return; }
+    if(r.status === "neterr"){
+      enter({ id:"", name:name, displayName:name }, true);
+      return;
+    }
+    enter(r.user, false);
+  }).catch(function(){
+    loginBtn.textContent = "ログイン";
+    loginBtn.disabled = false;
+    enter({ id:"", name:name, displayName:name }, true);
   });
 });
 
-function enter(acc){
+var current = null;
+function enter(acc, soft){
+  current = acc;
   gate.classList.add("off");
-  var av = document.getElementById("avatar");
-  av.src = API.head(acc.id, 150);
-  av.alt = acc.displayName;
-  document.getElementById("menuName").textContent = acc.displayName;
-  document.getElementById("menuId").textContent = "@" + acc.name;
-  document.getElementById("menuProfile").href = "https://www.roblox.com/users/" + acc.id + "/profile";
+  var ud = document.querySelector('meta[name="user-data"]');
+  if(ud){
+    ud.setAttribute("data-userid", acc.id || "");
+    ud.setAttribute("data-name", acc.name || "");
+    ud.setAttribute("data-displayName", acc.displayName || "");
+  }
+  try{ localStorage.setItem("rbx_account", JSON.stringify(acc)); }catch(e){}
+  mountAccount();
+  if(soft) gateErr.textContent = "";
 }
 
-/* ---- アカウントメニュー ---- */
-var acctBtn = document.getElementById("acctBtn");
-var acctMenu = document.getElementById("acctMenu");
-acctBtn.addEventListener("click", function(e){ e.stopPropagation(); acctMenu.classList.toggle("on"); });
-document.addEventListener("click", function(){ acctMenu.classList.remove("on"); });
-acctMenu.addEventListener("click", function(e){ e.stopPropagation(); });
-document.getElementById("logoutBtn").addEventListener("click", function(){
-  try{ localStorage.removeItem("rbx_account"); }catch(e){}
-  location.reload();
-});
+/* ---------- ヘッダーのアカウント ---------- */
+function mountAccount(){
+  var host = document.getElementById("right-navigation-header");
+  if(!host || !current) return;
+  if(document.getElementById("rbx-acct")) return;
 
-/* ---- ヘッダー検索 ---- */
-document.getElementById("hsearch").addEventListener("submit", function(e){
-  e.preventDefault();
-  var q = document.getElementById("hsearchInput").value.trim();
-  if(!q) return;
-  window.open("https://www.roblox.com/discover/?Keyword=" + encodeURIComponent(q), "_blank", "noopener");
-});
+  var wrapEl = document.createElement("div");
+  wrapEl.id = "rbx-acct";
 
-/* ---- プレイヤー検索 ---- */
+  var btn = document.createElement("button");
+  btn.className = "ab";
+  btn.type = "button";
+  btn.setAttribute("aria-label", "アカウント");
+  if(current.id){
+    var img = document.createElement("img");
+    img.src = API.head(current.id, 150);
+    img.alt = "";
+    btn.appendChild(img);
+  } else {
+    btn.textContent = (current.displayName || "?").charAt(0).toUpperCase();
+  }
+
+  var menu = document.createElement("div");
+  menu.className = "mn";
+  var w = document.createElement("div");
+  w.className = "w";
+  var b = document.createElement("b");
+  b.textContent = current.displayName || current.name;
+  var sp = document.createElement("span");
+  sp.textContent = "@" + current.name;
+  w.appendChild(b); w.appendChild(sp);
+  menu.appendChild(w);
+
+  function link(txt, href){
+    var a = document.createElement("a");
+    a.textContent = txt;
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    menu.appendChild(a);
+  }
+  if(current.id) link("プロフィール", "https://www.roblox.com/users/" + current.id + "/profile");
+  link("設定", "https://www.roblox.com/my/account");
+  link("送金履歴", "https://www.roblox.com/transfers");
+
+  var out = document.createElement("button");
+  out.type = "button";
+  out.textContent = "ログアウト";
+  out.addEventListener("click", function(){
+    try{ localStorage.removeItem("rbx_account"); }catch(e){}
+    location.reload();
+  });
+  menu.appendChild(out);
+
+  btn.addEventListener("click", function(e){
+    e.stopPropagation();
+    menu.classList.toggle("on");
+  });
+  document.addEventListener("click", function(){ menu.classList.remove("on"); });
+  menu.addEventListener("click", function(e){ e.stopPropagation(); });
+
+  wrapEl.appendChild(btn);
+  wrapEl.appendChild(menu);
+  host.appendChild(wrapEl);
+}
+setInterval(mountAccount, 700);
+
+/* ---------- 送信欄（常設） ---------- */
+var SEND_HTML = `
+<div class="fbw" style="padding-bottom:0">
+  <h1 class="fbh1">もっとRobuxを手に入れよう</h1>
+  <p class="fbsub">Robuxでアバターのアップグレードやバーチャル空間内での特殊能力を購入できます。</p>
+  <p class="fbpromo">期間限定：Robuxパッケージが最大25%増量</p>
+  <h2 class="fbh2">Robuxを送信</h2>
+  <div class="fbsend">
+    <div class="fbrow">
+      <input id="playerSearch" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ユーザー名またはIDで検索">
+      <button class="fbbtn" id="sendBtn" disabled>送信</button>
+    </div>
+    <div class="fbres" id="results"></div>
+    <div class="fbchosen" id="chosen"></div>
+    <div class="fbamt" id="amtWrap">
+      <input id="amount" type="number" min="1" step="1" placeholder="100"><span style="font-size:12.5px;color:#5c6570">Robux</span>
+    </div>
+    <p class="fberr" id="sendErr"></p>
+  </div>
+</div>`;
+document.getElementById("rbx-send-host").innerHTML = SEND_HTML;
+
 var searchInput = document.getElementById("playerSearch");
 var results = document.getElementById("results");
 var chosen = document.getElementById("chosen");
@@ -459,19 +415,19 @@ var timer = null, seq = 0, selected = null;
 function makeRow(u){
   var b = document.createElement("button");
   b.type = "button";
-  b.className = "row";
+  b.className = "fbuser";
   var img = document.createElement("img");
   img.src = API.head(u.id, 150);
   img.alt = "";
   img.loading = "lazy";
   var box = document.createElement("div");
-  var nm = document.createElement("div");
-  nm.className = "nm";
-  nm.textContent = u.displayName || u.name;
+  var n = document.createElement("div");
+  n.className = "n";
+  n.textContent = u.displayName || u.name;
   var un = document.createElement("div");
-  un.className = "un";
+  un.className = "u";
   un.textContent = "@" + u.name + " · ID " + u.id;
-  box.appendChild(nm); box.appendChild(un);
+  box.appendChild(n); box.appendChild(un);
   b.appendChild(img); b.appendChild(box);
   b.addEventListener("click", function(){ select(u); });
   return b;
@@ -501,27 +457,39 @@ function select(u){
 
 function doSearch(q){
   var my = ++seq;
-  results.innerHTML = '<div class="hint">検索中…</div>';
-  getJSON(API.search(q)).then(function(d){
+  results.innerHTML = '<div class="fbhint">検索中…</div>';
+  getJSON(API.search(q)).then(function(res){
     if(my !== seq) return null;
-    var list = listOf(d);
+    if(!res.ok){
+      if(/^[0-9]+$/.test(q)){
+        return getJSON(API.user(q)).then(function(r2){
+          if(my !== seq) return null;
+          if(r2.ok && r2.data && r2.data.id) return [r2.data];
+          return "neterr";
+        });
+      }
+      return "neterr";
+    }
+    var list = listOf(res.data).filter(function(u){ return u && u.id && u.name; });
     if(!list.length && /^[0-9]+$/.test(q)){
-      return getJSON(API.user(q)).then(function(u){
+      return getJSON(API.user(q)).then(function(r2){
         if(my !== seq) return null;
-        return (u && u.id) ? [u] : [];
+        return (r2.ok && r2.data && r2.data.id) ? [r2.data] : [];
       });
     }
     return list;
   }).then(function(list){
     if(my !== seq) return;
     results.innerHTML = "";
-    if(!list || !list.length){
-      results.innerHTML = '<div class="hint">一致するプレイヤーが見つかりません。</div>';
+    if(list === "neterr"){
+      results.innerHTML = '<div class="fbhint">検索に失敗しました。通信状況を確認してください。</div>';
       return;
     }
-    list.filter(function(u){ return u && u.id && u.name; }).forEach(function(u){
-      results.appendChild(makeRow(u));
-    });
+    if(!list || !list.length){
+      results.innerHTML = '<div class="fbhint">一致するプレイヤーが見つかりません。</div>';
+      return;
+    }
+    list.forEach(function(u){ results.appendChild(makeRow(u)); });
   });
 }
 
@@ -529,7 +497,7 @@ searchInput.addEventListener("input", function(){
   var q = searchInput.value.trim();
   clearTimeout(timer);
   if(!q){ seq++; results.innerHTML = ""; return; }
-  timer = setTimeout(function(){ doSearch(q); }, 300);
+  timer = setTimeout(function(){ doSearch(q); }, 320);
 });
 
 sendBtn.addEventListener("click", function(){
@@ -540,22 +508,51 @@ sendBtn.addEventListener("click", function(){
   location.href = "https://www.roblox.com/transfers";
 });
 
-/* ---- 復元 ---- */
+/* ---------- カードのフォールバック ---------- */
+var CARDS = `
+<div class="fbw">
+  <h2 class="fbh2">Roblox Plus</h2>
+  <div class="fbg">
+    <a class="fbc" href="https://www.roblox.com/plus" target="_blank" rel="noopener"><div class="fba" style="font-size:14px">Roblox Plus</div><div class="fbp">¥800</div><div class="fbn">1か月ごと</div></a>
+    <a class="fbc" href="https://www.roblox.com/plus" target="_blank" rel="noopener"><div class="fba" style="font-size:14px">Roblox Plus</div><div class="fbp">¥1,900</div><div class="fbn">3か月ごと</div></a>
+    <a class="fbc" href="https://www.roblox.com/plus" target="_blank" rel="noopener"><div class="fba" style="font-size:14px">Roblox Plus</div><div class="fbp">¥6,900</div><div class="fbn">12か月ごと</div></a>
+    <a class="fbc" href="https://www.roblox.com/plus" target="_blank" rel="noopener"><div class="fbt">ボーナス</div><div class="fba"><span class="rbx"></span>500</div><div class="fbb">毎月500 Robux付き</div><div class="fbp">¥1,400</div></a>
+    <a class="fbc" href="https://www.roblox.com/plus" target="_blank" rel="noopener"><div class="fbt">ボーナス</div><div class="fba"><span class="rbx"></span>1,000</div><div class="fbb">毎月1,000 Robux付き</div><div class="fbp">¥2,000</div></a>
+    <a class="fbc" href="https://www.roblox.com/plus" target="_blank" rel="noopener"><div class="fbt">ボーナス</div><div class="fba"><span class="rbx"></span>2,000</div><div class="fbb">毎月2,000 Robux付き</div><div class="fbp">¥3,520</div></a>
+  </div>
+  <h2 class="fbh2">あなたへのおすすめ</h2>
+  <div class="fbg">
+    <a class="fbc" href="https://www.roblox.com/upgrades/robux" target="_blank" rel="noopener"><div class="fbt">+1,500 ボーナス</div><div class="fba"><span class="rbx"></span>24,000</div><div class="fbb">通常22,500 Robux</div><div class="fbp">¥31,800</div></a>
+    <a class="fbc" href="https://www.roblox.com/upgrades/robux" target="_blank" rel="noopener"><div class="fbt">+1,000 ボーナス</div><div class="fba"><span class="rbx"></span>11,000</div><div class="fbb">通常10,000 Robux</div><div class="fbp">¥15,800</div></a>
+    <a class="fbc" href="https://www.roblox.com/upgrades/robux" target="_blank" rel="noopener"><div class="fbt">+750 ボーナス</div><div class="fba"><span class="rbx"></span>5,250</div><div class="fbb">通常4,500 Robux</div><div class="fbp">¥8,000</div></a>
+    <a class="fbc" href="https://www.roblox.com/upgrades/robux" target="_blank" rel="noopener"><div class="fbt">+475 ボーナス</div><div class="fba"><span class="rbx"></span>3,625</div><div class="fbb">通常3,150 Robux</div><div class="fbp">¥6,000</div></a>
+    <a class="fbc" href="https://www.roblox.com/upgrades/robux" target="_blank" rel="noopener"><div class="fbt">+300 ボーナス</div><div class="fba"><span class="rbx"></span>2,000</div><div class="fbb">通常1,700 Robux</div><div class="fbp">¥3,200</div></a>
+  </div>
+  <h2 class="fbh2">Robuxパッケージ</h2>
+  <div class="fbg">
+    <a class="fbc" href="https://www.roblox.com/upgrades/robux" target="_blank" rel="noopener"><div class="fbt">+300 ボーナス</div><div class="fba"><span class="rbx"></span>1,500</div><div class="fbb">通常1,200 Robux</div><div class="fbp">¥2,500</div></a>
+    <a class="fbc" href="https://www.roblox.com/upgrades/robux" target="_blank" rel="noopener"><div class="fbt">+200 ボーナス</div><div class="fba"><span class="rbx"></span>1,000</div><div class="fbb">通常800 Robux</div><div class="fbp">¥1,600</div></a>
+    <a class="fbc" href="https://www.roblox.com/upgrades/robux" target="_blank" rel="noopener"><div class="fbt">+100 ボーナス</div><div class="fba"><span class="rbx"></span>500</div><div class="fbb">通常400 Robux</div><div class="fbp">¥800</div></a>
+  </div>
+</div>`;
+
+function injectCards(){
+  var box = document.getElementById("robux-container-base");
+  if(!box) return;
+  if(box.children.length > 0) return;
+  box.innerHTML = CARDS;
+}
+setTimeout(injectCards, 2200);
+setTimeout(injectCards, 6000);
+
+/* ---------- 復元 ---------- */
 try{
   var saved = JSON.parse(localStorage.getItem("rbx_account") || "null");
-  if(saved && saved.id) enter(saved);
+  if(saved && saved.name) enter(saved, !saved.id);
 }catch(e){}
 
 nameInput.focus();
 
-}
-
-try{
-  boot();
-}catch(err){
-  var box = document.getElementById("bootErr");
-  if(box){ box.style.display = "block"; box.textContent = "起動エラー: " + err.message; }
-}
 })();
 </script>
 </body>
