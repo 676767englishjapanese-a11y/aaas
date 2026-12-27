@@ -40,6 +40,7 @@ button{font-family:inherit;cursor:pointer}
 nav.top{display:flex;gap:2px}
 nav.top a{font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:6px;color:#e7eaec}
 nav.top a:hover{background:rgba(255,255,255,.13);color:#fff}
+@media(max-width:720px){nav.top{display:none}}
 .h-right{display:flex;align-items:center;gap:8px}
 .robux-pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);padding:5px 11px 5px 8px;border-radius:20px;font-weight:700;font-size:13.5px;color:#fff}
 .robux-pill:hover{background:rgba(255,255,255,.2)}
@@ -56,11 +57,11 @@ nav.top a:hover{background:rgba(255,255,255,.13);color:#fff}
 .acct-menu a,.acct-menu button{display:block;width:100%;text-align:left;background:none;border:0;font-size:13.5px;padding:8px 10px;border-radius:6px;color:var(--ink)}
 .acct-menu a:hover,.acct-menu button:hover{background:#f2f4f5}
 main{max-width:1080px;margin:0 auto;padding:26px 16px 60px}
-.page-head h1{font-size:26px;margin:0 0 6px;letter-spacing:-.4px}
+.page-head h1{font-size:24px;margin:0 0 6px;letter-spacing:-.4px}
 .page-head p{margin:0 0 4px;color:var(--muted);font-size:13.5px}
 .promo{color:var(--green);font-weight:700;font-size:13px;margin:8px 0 22px}
 h2.sec{font-size:17px;margin:30px 0 12px;letter-spacing:-.2px}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(196px,1fr))}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;position:relative}
 .card.plus{border-color:#cfe6ff;background:linear-gradient(180deg,#f5fbff,#fff)}
 .badge{position:absolute;top:-9px;left:12px;background:var(--green);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;letter-spacing:.2px}
@@ -79,11 +80,11 @@ h2.sec{font-size:17px;margin:30px 0 12px;letter-spacing:-.2px}
 .plus .amt{font-size:15px}
 .benefits{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .benefits li{font-size:12px;color:#41474d;display:flex;gap:7px;line-height:1.35}
-.benefits li::before{content:"\2713";color:var(--green);font-weight:800}
+.benefits li::before{content:"✓";color:var(--green);font-weight:800}
 .send-grid{display:grid;gap:16px;grid-template-columns:1fr 260px}
 @media(max-width:640px){.send-grid{grid-template-columns:1fr}}
 label{display:block;font-size:12.5px;font-weight:700;margin:0 0 6px;color:#3b4249}
-input[type=text],input[type=number]{width:100%;padding:10px 12px;border:1px solid #cfd6db;border-radius:8px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)}
+input[type=text],input[type=number]{width:100%;padding:10px 12px;border:1px solid #cfd6db;border-radius:8px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
 input:focus{outline:2px solid #b9e2ff;outline-offset:1px;border-color:var(--blue)}
 .results{margin-top:8px;display:flex;flex-direction:column;gap:2px;max-height:250px;overflow:auto}
 .row{display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:8px;background:none;border:0;width:100%;text-align:left;font-size:13.5px}
@@ -116,6 +117,7 @@ footer a:hover{text-decoration:underline;color:var(--ink)}
 .gate-err{color:#d33;font-size:12px;min-height:16px;margin:10px 0 0}
 .gate-foot{font-size:11px;color:#9aa3ab;margin-top:14px;line-height:1.5}
 #app[hidden]{display:none}
+#bootErr{position:fixed;inset:auto 0 0 0;background:#d33;color:#fff;font-size:12px;padding:8px 12px;z-index:999;display:none}
 `;
 
 /* ============================================================
@@ -131,7 +133,7 @@ var HTML = `
     <input id="idInput" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 1">
     <button id="loginBtn" class="btn primary" disabled>ログイン</button>
     <p class="gate-err" id="gateErr"></p>
-    <p class="gate-foot">RobloxアカウントのIDは、プロフィールURLの <code>/users/</code> の後ろの数字です。</p>
+    <p class="gate-foot">RobloxアカウントのIDは、プロフィールURLの /users/ の後ろの数字です。</p>
   </div>
 </div>
 
@@ -312,19 +314,25 @@ var HTML = `
     <div class="copy">&copy;2026 Roblox Corporation（レプリカ）</div>
   </footer>
 </div>
+<div id="bootErr"></div>
 `;
 
 /* ============================================================
-   3. 注入
+   3. 起動
    ============================================================ */
-var st = document.createElement("style");
-st.textContent = CSS;
-document.head.appendChild(st);
-document.body.innerHTML = HTML;
+function boot(){
+  var st = document.createElement("style");
+  st.textContent = CSS;
+  document.head.appendChild(st);
+  document.body.insertAdjacentHTML("beforeend", HTML);
+  init();
+}
 
 /* ============================================================
    4. ロジック
    ============================================================ */
+function init(){
+
 var API = {
   user:   function(id){ return "https://users.roblox.com/v1/users/" + encodeURIComponent(id); },
   search: function(q){ return "https://users.roblox.com/v1/users/search?keyword=" + encodeURIComponent(q) + "&limit=10"; },
@@ -336,7 +344,7 @@ function getJSON(url){
   return fetch(url, {headers:{accept:"application/json"}})
     .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
     .catch(function(){ return fetch(proxied(url)); })
-    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(r){ return r && r.ok ? r.json() : null; })
     .catch(function(){ return null; });
 }
 
@@ -362,7 +370,7 @@ function imageExists(url){
     img.onload = function(){ res(img.naturalWidth > 1); };
     img.onerror = function(){ res(false); };
     img.src = url + "&_=" + Date.now();
-    setTimeout(function(){ res(false); }, 7000);
+    setTimeout(function(){ res(false); }, 8000);
   });
 }
 
@@ -375,7 +383,6 @@ loginBtn.addEventListener("click", function(){
 
   getJSON(API.user(id)).then(function(u){
     if(u && u.id) return { id: String(u.id), name: u.name, displayName: u.displayName || u.name };
-    // APIがCORSで返らない環境向け：ヘッドショットが取れるかで実在判定
     return imageExists(API.head(id, 150)).then(function(ok){
       return ok ? { id: id, name: "Player" + id, displayName: "Player" + id } : null;
     });
@@ -386,7 +393,7 @@ loginBtn.addEventListener("click", function(){
       gateErr.textContent = "そのIDのアカウントは見つかりませんでした。";
       return;
     }
-    localStorage.setItem("rbx_account", JSON.stringify(account));
+    try{ localStorage.setItem("rbx_account", JSON.stringify(account)); }catch(e){}
     enter(account);
   });
 });
@@ -409,7 +416,7 @@ acctBtn.addEventListener("click", function(e){ e.stopPropagation(); acctMenu.cla
 document.addEventListener("click", function(){ acctMenu.classList.remove("open"); });
 acctMenu.addEventListener("click", function(e){ e.stopPropagation(); });
 document.getElementById("logoutBtn").addEventListener("click", function(){
-  localStorage.removeItem("rbx_account");
+  try{ localStorage.removeItem("rbx_account"); }catch(e){}
   location.reload();
 });
 
@@ -514,6 +521,17 @@ try{
   var saved = JSON.parse(localStorage.getItem("rbx_account") || "null");
   if(saved && saved.id) enter(saved);
 }catch(e){}
+
+}
+
+/* --- 起動（失敗時はメッセージ表示） --- */
+try{
+  boot();
+}catch(err){
+  var box = document.getElementById("bootErr");
+  if(box){ box.style.display = "block"; box.textContent = "起動エラー: " + err.message; }
+  else document.body.textContent = "起動エラー: " + err.message;
+}
 
 })();
 </script>
