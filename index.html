@@ -79,6 +79,35 @@
       '<path d="M12 14c-4.2 0-6.6 2.3-6.6 5.4h13.2C18.6 16.3 16.2 14 12 14Z"/></svg>';
   }
 
+  /* --- CORS 回避つき GET --- */
+  var PROXIES = [
+    function (u) { return u; },
+    function (u) { return 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u); },
+    function (u) { return 'https://corsproxy.io/?url=' + encodeURIComponent(u); }
+  ];
+  function getJSON(url) {
+    var i = 0;
+    function next() {
+      if (i >= PROXIES.length) return Promise.reject(new Error('net'));
+      var target = PROXIES[i++](url);
+      return fetch(target, { headers: { accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); })
+        .catch(next);
+    }
+    return next();
+  }
+
+  function searchUsers(term) {
+    if (/^\d+$/.test(term)) {
+      return getJSON('https://users.roblox.com/v1/users/' + term)
+        .then(function (u) { return u && u.id ? [u] : []; })
+        .catch(function () { return []; });
+    }
+    return getJSON('https://users.roblox.com/v1/users/search?keyword=' + encodeURIComponent(term) + '&limit=50')
+      .then(function (j) { return (j && j.data) || []; })
+      .catch(function () { return []; });
+  }
+
   function readAcct() {
     try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
   }
@@ -91,7 +120,6 @@
     return 28;
   }
   function goHome() { location.assign(HOME); }
-  function inChrome(el) { return !!(el && el.closest && el.closest('#vn-gate, #vn-hud, #vn-modal')); }
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
@@ -101,32 +129,29 @@
   var acct = readAcct();
   var balance = acct ? loadBal(acct.id) : 28;
 
-  /* --- アバター読み込み（シルエット→CDN画像） --- */
-  function tryImg(el, url, id, last) {
+  /* --- アバター：直接CDN → サムネイルAPI → シルエット --- */
+  function setImg(el, url, next, last) {
     var img = new Image();
     img.referrerPolicy = 'no-referrer';
     img.alt = '';
     img.onload = function () { el.innerHTML = ''; el.appendChild(img); };
-    img.onerror = function () {
-      if (last) { el.innerHTML = sil(); return; }
-      tryImg(el, 'https://www.roblox.com/headshot-thumbnail/image?userId=' + id + '&width=150&height=150&format=png', id, true);
-    };
+    img.onerror = function () { if (last) el.innerHTML = sil(); else next(); };
     img.src = url;
   }
   function loadAvatar(el, id) {
     if (!el) return;
     el.innerHTML = sil();
     if (!id) return;
-    fetch('https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=' + id + '&size=150x150&format=Png&isCircular=true')
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        var d = j && j.data && j.data[0];
-        if (!d || !d.imageUrl) throw new Error('none');
-        tryImg(el, d.imageUrl, id, false);
-      })
-      .catch(function () {
-        tryImg(el, 'https://www.roblox.com/headshot-thumbnail/image?userId=' + id + '&width=150&height=150&format=png', id, true);
-      });
+    var direct = 'https://www.roblox.com/headshot-thumbnail/image?userId=' + id + '&width=150&height=150&format=png';
+    setImg(el, direct, function () {
+      getJSON('https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=' + id + '&size=150x150&format=Png&isCircular=true')
+        .then(function (j) {
+          var d = j && j.data && j.data[0];
+          if (!d || !d.imageUrl) throw new Error('none');
+          setImg(el, d.imageUrl, function () { el.innerHTML = sil(); }, true);
+        })
+        .catch(function () { el.innerHTML = sil(); });
+    }, false);
   }
 
   window.VN = {
@@ -134,6 +159,7 @@
     icon: RBX,
     sil: sil,
     avatar: loadAvatar,
+    search: searchUsers,
     get: function () { return acct; },
     bal: function () { return balance; },
     setBal: function (n) {
@@ -164,13 +190,15 @@
 
   if (acct && acct.name) window.VN.apply(acct);
 
-  /* --- 飛ばすのはリンクと価格ボタンだけ --- */
+  /* --- 遷移させるのはリンクと価格ボタンだけ --- */
+  var SKIP = '#vn-gate, #vn-hud, #vn-modal, .balbar, #setBtn, #searchBtn, #hamBtn, #robuxBtn, #age-badge-container';
+
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
-    if (inChrome(t)) return;
+    if (t.closest(SKIP)) return;
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var hit = t.closest('a[href], .pbtn');
+    var hit = t.closest('a[href], #packs button, .prow button, .pbtn, .pkgcard button');
     if (!hit) return;
     var href = (hit.getAttribute && hit.getAttribute('href') || '').trim();
     if (href.charAt(0) === '#' && href.length > 1) return;
@@ -181,8 +209,29 @@
 
   window.open = function () { goHome(); return null; };
 
+  /* --- 価格表（自前描画） --- */
+  function renderPacks() {
+    var packs = document.getElementById('packs');
+    if (!packs) return;
+    var rows = [
+      [24000, '¥31,800'], [11000, '¥15,800'], [5250, '¥8,000'], [3625, '¥6,000'], [2000, '¥3,200'],
+      [1500, '¥2,500'], [1000, '¥1,600'], [500, '¥800']
+    ];
+    packs.innerHTML = rows.map(function (r) {
+      return '<div class="prow"><div class="amt">' + RBX +
+        '<b>' + r[0].toLocaleString('en-US') + '</b></div>' +
+        '<button class="pbtn" type="button">' + r[1] + '</button></div>';
+    }).join('');
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderPacks);
+  } else {
+    renderPacks();
+  }
+  setTimeout(renderPacks, 1200);
+  setTimeout(renderPacks, 3500);
+
   document.addEventListener('DOMContentLoaded', function () {
-    var gate = document.getElementById('vn-gate');
     var form = document.getElementById('vn-gate-form');
     var user = document.getElementById('vn-user');
     var note = document.getElementById('vn-gate-note');
@@ -199,18 +248,6 @@
       hudName.textContent = a.display || a.name;
       hudId.textContent = 'ID ' + a.id;
       loadAvatar(hudAv, a.id);
-    }
-
-    function resolveId(name) {
-      return fetch('https://users.roblox.com/v1/usernames/users', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ usernames: [name], excludeBannedUsers: true })
-      }).then(function (r) { return r.json(); }).then(function (j) {
-        var d = j && j.data && j.data[0];
-        if (d && d.id) return { id: d.id, display: d.displayName || name };
-        throw new Error('notfound');
-      });
     }
 
     function finish(a) {
@@ -234,15 +271,20 @@
       btn.disabled = true;
       btn.textContent = '確認中…';
 
-      resolveId(name).then(function (u) {
-        finish({ id: u.id, name: name, display: u.display });
-      }).catch(function (err) {
-        if (err && err.message === 'notfound') {
+      searchUsers(name).then(function (list) {
+        var hit = null;
+        for (var i = 0; i < list.length; i++) {
+          if (String(list[i].name || '').toLowerCase() === name.toLowerCase()) { hit = list[i]; break; }
+        }
+        if (!hit && list.length) hit = list[0];
+        if (!hit) {
           btn.disabled = false;
           btn.textContent = 'ログイン';
-          note.textContent = 'そのプレイヤーIDは存在しません。';
+          note.textContent = 'そのプレイヤーIDは見つかりませんでした。';
           return;
         }
+        finish({ id: hit.id, name: hit.name || name, display: hit.displayName || hit.name || name });
+      }).catch(function () {
         finish({ id: 0, name: name, display: name });
       });
     }
@@ -267,7 +309,6 @@
     var picked = null;
     var amt = 0;
     var timer = null;
-    var ctrl = null;
 
     function showStep(n) {
       [s1, s2, s3, s4].forEach(function (x, i) { x.hidden = i + 1 !== n; });
@@ -278,10 +319,7 @@
       balEl.textContent = balance.toLocaleString('en-US');
       showStep(n || 1);
     }
-    function closeModal() {
-      modal.hidden = true;
-      if (ctrl) { ctrl.abort(); ctrl = null; }
-    }
+    function closeModal() { modal.hidden = true; }
 
     document.getElementById('openSend').addEventListener('click', function () {
       q.value = '';
@@ -295,16 +333,6 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !modal.hidden) closeModal();
     });
-
-    /* --- 検索 --- */
-    function collect(obj, out, depth) {
-      if (!obj || depth > 6 || typeof obj !== 'object') return;
-      if (Array.isArray(obj)) { obj.forEach(function (v) { collect(v, out, depth + 1); }); return; }
-      if (obj.id && (obj.name || obj.displayName) && /^\d+$/.test(String(obj.id))) {
-        out.push({ id: Number(obj.id), name: obj.name || obj.displayName, displayName: obj.displayName || obj.name });
-      }
-      Object.keys(obj).forEach(function (k) { collect(obj[k], out, depth + 1); });
-    }
 
     function paint(users) {
       if (!users.length) {
@@ -327,59 +355,6 @@
       });
     }
 
-    function search(term) {
-      if (ctrl) ctrl.abort();
-      ctrl = new AbortController();
-      var sig = ctrl.signal;
-      var seen = {};
-      var out = [];
-
-      function add(u) {
-        if (!u || !u.id || seen[u.id]) return;
-        seen[u.id] = 1;
-        out.push({ id: Number(u.id), name: u.name || u.displayName, displayName: u.displayName || u.name });
-      }
-
-      var jobs = [
-        fetch('https://users.roblox.com/v1/usernames/users', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ usernames: [term], excludeBannedUsers: true }),
-          signal: sig
-        }).then(function (r) { return r.json(); }).then(function (j) {
-          (j.data || []).forEach(add);
-        }).catch(function () {}),
-
-        fetch('https://users.roblox.com/v1/users/search?keyword=' + encodeURIComponent(term) + '&limit=50', { signal: sig })
-          .then(function (r) { return r.json(); })
-          .then(function (j) { (j.data || []).forEach(add); })
-          .catch(function () {})
-      ];
-
-      if (/^\d+$/.test(term)) {
-        jobs.push(fetch('https://users.roblox.com/v1/users/' + term, { signal: sig })
-          .then(function (r) { return r.json(); })
-          .then(function (j) { if (j && j.id) add(j); })
-          .catch(function () {}));
-      }
-
-      Promise.all(jobs).then(function () {
-        if (sig.aborted) return;
-        if (out.length) { paint(out.slice(0, 50)); return; }
-        fetch('https://apis.roblox.com/search-api/omni-search?searchQuery=' + encodeURIComponent(term) +
-              '&pageToken=&sessionId=&globalSessionId=', { signal: sig })
-          .then(function (r) { return r.json(); })
-          .then(function (j) {
-            if (sig.aborted) return;
-            var found = [];
-            collect(j, found, 0);
-            found.forEach(add);
-            paint(out.slice(0, 50));
-          })
-          .catch(function () { if (!sig.aborted) paint([]); });
-      });
-    }
-
     q.addEventListener('input', function () {
       var term = q.value.trim();
       clearTimeout(timer);
@@ -390,10 +365,11 @@
       }
       listLabel.textContent = '検索中…';
       results.innerHTML = '';
-      timer = setTimeout(function () { search(term); }, 300);
+      timer = setTimeout(function () {
+        searchUsers(term).then(function (list) { paint(list.slice(0, 50)); });
+      }, 300);
     });
 
-    /* --- 金額 --- */
     function paintAmount() {
       document.getElementById('vn-amt').value = amt ? amt.toLocaleString('en-US') : '0';
       document.getElementById('vn-next').classList.toggle('live', amt > 0);
@@ -426,7 +402,9 @@
       showStep(3);
     });
     document.getElementById('vn-edit').addEventListener('click', function () { showStep(2); });
-    document.getElementById('vn-send').addEventListener('click', function () {
+    document.getElementById('vn-send').addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
       window.VN.setBal(balance - amt);
       balEl.textContent = balance.toLocaleString('en-US');
       closeModal();
@@ -440,15 +418,15 @@
     });
 
     /* --- 設定 --- */
-    function openSettings() {
+    document.getElementById('setBtn').addEventListener('click', function (e) {
+      e.preventDefault();
       if (!acct) return;
       loadAvatar(document.getElementById('vn-setav'), acct.id);
       document.getElementById('vn-setname').textContent = acct.display || acct.name;
       document.getElementById('vn-sethandle').textContent = '@' + acct.name + ' ・ ID ' + acct.id;
       document.getElementById('vn-setbal').value = balance;
       openModal(4);
-    }
-    document.getElementById('setBtn').addEventListener('click', openSettings);
+    });
     document.getElementById('vn-setclose').addEventListener('click', closeModal);
     document.getElementById('vn-setsave').addEventListener('click', function () {
       var v = Number(document.getElementById('vn-setbal').value.replace(/[^0-9]/g, ''));
@@ -460,21 +438,6 @@
       window.VN.clear();
       location.reload();
     });
-
-    /* 価格表がCDNで描かれない場合の保険 */
-    setTimeout(function () {
-      var packs = document.getElementById('packs');
-      if (!packs || packs.children.length) return;
-      var rows = [
-        [500, '¥800'], [1000, '¥1,600'], [1500, '¥2,500'], [2000, '¥3,200'],
-        [3625, '¥6,000'], [5250, '¥8,000'], [11000, '¥15,800'], [24000, '¥31,800']
-      ];
-      packs.innerHTML = rows.map(function (r) {
-        return '<div class="prow"><div class="amt">' + RBX +
-          '<b>' + r[0].toLocaleString('en-US') + '</b></div>' +
-          '<button class="pbtn" type="button">' + r[1] + '</button></div>';
-      }).join('');
-    }, 1400);
   });
 })();
 </script>
@@ -502,20 +465,21 @@ html.vn-authed #vn-gate{display:none}
 .vn-ghost:hover{background:#1e232c}
 .vn-gate-note{min-height:16px;font-size:12px;color:#ff8f8f;margin:10px 0 0}
 
-#vn-hud{position:fixed;left:14px;bottom:14px;z-index:2147482000;display:flex;align-items:center;gap:10px;
-  background:rgba(20,23,29,.94);border:1px solid #2b313c;border-radius:999px;padding:6px 12px 6px 6px;
+#vn-hud{position:fixed;left:10px;bottom:10px;z-index:2147482000;display:flex;align-items:center;gap:8px;
+  background:rgba(20,23,29,.9);border:1px solid rgba(255,255,255,.1);border-radius:999px;
+  padding:4px 8px 4px 4px;max-width:min(64vw,240px);
   font-family:system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;
-  color:#e8ecf1;font-size:12px;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+  color:#e8ecf1;font-size:11px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 #vn-hud[hidden]{display:none}
-#vn-avatar{position:relative;width:32px;height:32px;border-radius:50%;background:#2b313c;flex:0 0 auto;overflow:hidden}
+#vn-avatar{position:relative;width:26px;height:26px;border-radius:50%;background:#2b313c;flex:0 0 auto;overflow:hidden}
 #vn-avatar svg{width:100%;height:100%;display:block}
 #vn-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vn-hud-txt{display:flex;flex-direction:column;line-height:1.25;max-width:150px}
-.vn-hud-txt b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vn-hud-txt span{color:#8b96a4;font-size:10px}
-#vn-logout{border:1px solid #333b47;background:transparent;color:#a8b3c1;border-radius:999px;padding:5px 10px;
-  font-size:11px;cursor:pointer}
-#vn-logout:hover{background:#262c36;color:#e8ecf1}
+.vn-hud-txt{display:flex;flex-direction:column;line-height:1.2;min-width:0;overflow:hidden}
+.vn-hud-txt b{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vn-hud-txt span{color:#8b96a4;font-size:9px}
+#vn-logout{border:1px solid rgba(255,255,255,.14);background:transparent;color:#a8b3c1;border-radius:999px;
+  padding:4px 8px;font-size:10px;cursor:pointer;flex:none}
+#vn-logout:hover{background:rgba(255,255,255,.08);color:#fff}
 
 #vn-modal{position:fixed;inset:0;z-index:2147482400;display:flex;align-items:center;justify-content:center;padding:20px;
   font-family:"Builder Sans",system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
@@ -583,7 +547,7 @@ html.vn-authed #vn-gate{display:none}
 .vn-setbal button{border:0;border-radius:7px;background:#335fff;color:#fff;padding:8px 13px;font:inherit;
   font-size:13px;font-weight:700;cursor:pointer;flex:none}
 
-#vn-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);z-index:2147482900;
+#vn-toast{position:fixed;left:50%;bottom:56px;transform:translate(-50%,140%);z-index:2147482900;
   display:flex;align-items:center;gap:10px;background:#1b1d21;color:#fff;border-radius:10px;
   padding:12px 14px;font-family:system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;
   font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .28s cubic-bezier(.2,.85,.25,1)}
@@ -635,7 +599,7 @@ html.vn-authed #vn-gate{display:none}
 <meta id="roblox-display-names" data-enabled="true"></meta><meta name="hardware-backed-authentication-data"
       data-is-secure-authentication-intent-enabled="true"
       data-is-bound-auth-token-enabled="true"
-      data-bound-auth-token-whitelist="{&quot;Whitelist&quot;:[{&quot;apiSite&quot;:&quot;auth.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},{&quot;apiSite&quot;:&quot;accountsettings.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},{&quot;apiSite&quot;:&quot;inventory.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},{&quot;apiSite&quot;:&quot;accountinformation.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;billing.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;premiumfeatures.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;trades.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;groups.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;adconfiguration.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},  {&quot;apiSite&quot;:&quot;ads.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;assetdelivery.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;avatar.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;badges.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;catalog.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;chat.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;chatmoderation.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;clientsettings.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},  {&quot;apiSite&quot;:&quot;contacts.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;contentstore.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},  {&quot;apiSite&quot;:&quot;develop.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;economy.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},  {&quot;apiSite&quot;:&quot;engagementpayouts.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;followings.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},  {&quot;apiSite&quot;:&quot;friends.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;gameinternationalization.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;gamejoin.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;gamepersistence.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;games.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;groupsmoderation.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},{&quot;apiSite&quot;:&quot;itemconfiguration.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;locale.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;localizationtables.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},  {&quot;apiSite&quot;:&quot;metrics.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;moderation.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},  {&quot;apiSite&quot;:&quot;notifications.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;points.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;presence.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;publish.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},  {&quot;apiSite&quot;:&quot;privatemessages.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;thumbnailsresizer.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;thumbnails.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;translationroles.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},  {&quot;apiSite&quot;:&quot;translations.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;twostepverification.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},  {&quot;apiSite&quot;:&quot;usermoderation.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;users.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;voice.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;realtimenotifications.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;jQuery&quot;,&quot;sampleRate&quot;:&quot;1000000&quot;}]}"
+      data-bound-auth-token-whitelist="{&quot;Whitelist&quot;:[{&quot;apiSite&quot;:&quot;auth.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},{&quot;apiSite&quot;:&quot;accountsettings.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},{&quot;apiSite&quot;:&quot;inventory.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},{&quot;apiSite&quot;:&quot;accountinformation.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;billing.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;premiumfeatures.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;trades.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;groups.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;adconfiguration.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},  {&quot;apiSite&quot;:&quot;ads.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;assetdelivery.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;avatar.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;badges.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;catalog.roblox.com&quot;, &quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;chat.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;chatmoderation.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;clientsettings.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},  {&quot;apiSite&quot;:&quot;contacts.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;contentstore.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},  {&quot;apiSite&quot;:&quot;develop.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;economy.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},  {&quot;apiSite&quot;:&quot;engagementpayouts.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;followings.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},  {&quot;apiSite&quot;:&quot;friends.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;gameinternationalization.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;gamejoin.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;gamepersistence.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;games.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;groupsmoderation.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},{&quot;apiSite&quot;:&quot;itemconfiguration.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;locale.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;localizationtables.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},  {&quot;apiSite&quot;:&quot;metrics.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;moderation.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},  {&quot;apiSite&quot;:&quot;notifications.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;points.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;presence.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;publish.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},  {&quot;apiSite&quot;:&quot;privatemessages.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;thumbnailsresizer.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;thumbnails.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;translationroles.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},  {&quot;apiSite&quot;:&quot;translations.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;twostepverification.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;},  {&quot;apiSite&quot;:&quot;usermoderation.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;users.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;voice.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;realtimenotifications.roblox.com&quot;,&quot;sampleRate&quot;:&quot;100&quot;}, {&quot;apiSite&quot;:&quot;jQuery&quot;,&quot;sampleRate&quot;:&quot;1000000&quot;}]}"
       data-bound-auth-token-exemptlist="{&quot;Exemptlist&quot;:[]}"
       data-hba-indexed-db-name="hbaDB"
       data-hba-indexed-db-obj-store-name="hbaObjectStore"
